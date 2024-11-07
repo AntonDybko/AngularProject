@@ -1,0 +1,13 @@
+<div>
+    <ul>
+        @for (product of products; track product.name) {
+            <li>
+                <input type="checkbox" [(ngModel)]="product.bought"/>
+                <span [ngClass]="{'bought': product.bought}">{{ product.name }}</span>
+                <button (click)="removeProduct(product)">Usun</button>
+            </li>
+        }
+    </ul>
+    <button (click)="removeBought()">Usuń kupione</button>
+</div>
+

@@ -1,0 +1,17 @@
+.alert {
+    display: flex;          // Arrange the content in one line (horizontal)
+    justify-content: space-between; // Space between the message and the button
+    align-items: center;    // Vertically center the items
+    padding: 10px;
+    border: 1px solid black;  // Black border around the alert
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 5px;
+  }
+  
+  button {
+    background-color: #b3666e;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
