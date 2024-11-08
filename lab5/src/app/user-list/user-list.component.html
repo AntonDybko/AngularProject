@@ -1,0 +1,15 @@
+<div>
+    <ul>
+        @for (user of users; track user.name) {
+            <li>
+                <div>{{ user.name }} {{ user.surname }} (Numer Telefonu : {{ user.phone }})</div>
+                <div>Rok urodzenia: {{ user.yearOfBirth }}</div>
+                <div>{{ user.street }} {{ user.house }}/{{ user.apartment }}, {{ user.zip }} {{ user.city }}</div>
+            </li>
+            <div class="buttons">
+                <button (click)="editUser(user)">Edytuj</button>
+                <button (click)="removeUser(user)">Usuń</button>
+            </div>
+        }
+    </ul>
+</div>

@@ -1,0 +1,62 @@
+<div>
+    <h1>Dodaj uzytkownika</h1>
+    <form (ngSubmit) = "onSumbit()">
+        <div class="input-group">
+            <label>Imie</label>
+            <p>
+                <input type="text" id="name" name="name" [(ngModel)]="name"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Nazwisko</label>
+            <p>
+                <input type="text" id="surname" name="surname" [(ngModel)]="surname"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Numer telefonu</label>
+            <p>
+                <input type="number" id="phone" name="phone" [(ngModel)]="phone"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Rok urodzenia</label>
+            <p>
+                <input type="number" id="yearOfBirth" name="yearOfBirth" [(ngModel)]="yearOfBirth"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Ulica</label>
+            <p>
+                <input type="text" id="street" name="street" [(ngModel)]="street"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Numer domy</label>
+            <p>
+                <input type="number" id="house" name="house" [(ngModel)]="house"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Numer mieszkania</label>
+            <p>
+                <input type="number" id="apartment" name="apartment" [(ngModel)]="apartment"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Kod pocztowy</label>
+            <p>
+                <input type="test" id="zip" name="zip" [(ngModel)]="zip"/>
+            </p>
+        </div>
+        <div class="input-group">
+            <label>Miejscowosc</label>
+            <p>
+                <input type="text" id="city" name="city" [(ngModel)]="city"/>
+            </p>
+        </div>
+        <div>
+            <button type="submit">Dodaj</button>
+        </div>
+    </form>
+</div>
