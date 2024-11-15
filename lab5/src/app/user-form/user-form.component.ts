@@ -12,29 +12,57 @@ import { User } from '../user.modul';
 })
 export class UserFormComponent {
   @Output() sendInput = new EventEmitter<UserInput>();
-  @Input({required: true}) editedUser?: User;
-  
-  name = this.editedUser?.name;
-  surname = this.editedUser?.surname;
-  phone = this.editedUser?.phone;
-  yearOfBirth = this.editedUser?.yearOfBirth;
-  street = this.editedUser?.street;
-  house = this.editedUser?.house;
-  apartment = this.editedUser?.apartment;
-  zip = this.editedUser?.zip;
-  city = this.editedUser?.city;
+  @Input({required: false}) editedUser?: User;
+  user: UserInput = {
+    name: undefined,
+    street: undefined,
+    surname: undefined,
+    city: undefined,
+    zip: undefined,
+    house: undefined,
+    yearOfBirth: undefined,
+    apartment: undefined
+  };
+
+  // name = this.editedUser?.name;
+  // surname = this.editedUser?.surname;
+  // phone = this.editedUser?.phone;
+  // yearOfBirth = this.editedUser?.yearOfBirth;
+  // street = this.editedUser?.street;
+  // house = this.editedUser?.house;
+  // apartment = this.editedUser?.apartment;
+  // zip = this.editedUser?.zip;
+  // city = this.editedUser?.city;
+
+  constructor(){
+    console.log(this.editedUser);
+    if(this.editedUser) {
+      this.user = this.editedUser;
+      console.log(this.user);
+    }
+  }
 
   onSumbit(){
     this.sendInput.emit({
-      name: this.name,
-      surname: this.surname,
-      phone: this.phone,
-      yearOfBirth: this.yearOfBirth,
-      street: this.street,
-      house: this.house,
-      apartment: this.apartment,
-      zip: this.zip,
-      city: this.city
+      name: this.user?.name,
+      surname: this.user?.surname,
+      phone: this.user?.phone,
+      yearOfBirth: this.user?.yearOfBirth,
+      street: this.user?.street,
+      house: this.user?.house,
+      apartment: this.user?.apartment,
+      zip: this.user?.zip,
+      city: this.user?.city
     })
+    this.user = {
+      name: undefined,
+      street: undefined,
+      surname: undefined,
+      city: undefined,
+      zip: undefined,
+      house: undefined,
+      yearOfBirth: undefined,
+      apartment: undefined
+    }
   }
 }

@@ -1,6 +1,11 @@
 <div>
     <ul>
         @for (user of users; track user.name) {
+            @if(editUserPressed) {
+                <app-user-form 
+                    (sendInput)="onUserEdited($event)"
+                />
+            }
             <li>
                 <div>{{ user.name }} {{ user.surname }} (Numer Telefonu : {{ user.phone }})</div>
                 <div>Rok urodzenia: {{ user.yearOfBirth }}</div>

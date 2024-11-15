@@ -1,11 +1,10 @@
 <div class="container">
     <app-user-form 
         (sendInput)="onSendInput($event)"
-        [editedUser]="editedUser"
     />
     <app-user-list 
         [users]="users"
         (userRemoved)="onUserRemoved($event)"
-        (editUserPressed)="onEditUserPressed($event)"
+        (onUserEdit)="onUserEdit($event)"
     />
 </div>
