@@ -1,8 +1,7 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component} from '@angular/core';
 import { UserListComponent } from './user-list/user-list.component';
 import { UserFormComponent } from './user-form/user-form.component';
 import { User } from './user.modul';
-import { UserInput } from './user-form/user-input.model';
 
 @Component({
   selector: 'app-root',
@@ -13,56 +12,35 @@ import { UserInput } from './user-form/user-input.model';
 })
 export class AppComponent {
   users: User[] = [];
-  // editedUser?: User;
-
-  onSendInput(userInput: UserInput): void {
-    if(userInput.name && userInput.surname && userInput.apartment && userInput.city && userInput.house 
-      && userInput.phone && userInput.street && userInput.yearOfBirth && userInput.zip) {
-      this.users.push({
-        name: userInput.name,
-        surname: userInput.surname,
-        apartment: userInput.apartment,
-        city: userInput.city,
-        house: userInput.house,
-        phone: userInput.phone,
-        street: userInput.street,
-        yearOfBirth: userInput.yearOfBirth,
-        zip: userInput.zip
-      });
-    }
-  }
-
-  onUserEdited(userInput: UserInput): void {
-    if(userInput.name && userInput.surname && userInput.apartment && userInput.city && userInput.house 
-      && userInput.phone && userInput.street && userInput.yearOfBirth && userInput.zip) {
-        this.users = this.users.map(x => {
-          if(x.name == userInput.name) {
-            if(userInput.name && userInput.surname && userInput.apartment && userInput.city && userInput.house 
-              && userInput.phone && userInput.street && userInput.yearOfBirth && userInput.zip) {
-              return {
-                name: userInput.name,
-                surname: userInput.surname,
-                apartment: userInput.apartment,
-                city: userInput.city,
-                house: userInput.house,
-                phone: userInput.phone,
-                street: userInput.street,
-                yearOfBirth: userInput.yearOfBirth,
-                zip: userInput.zip
-              }
-            }
-          }
-          return x;
-        })
-      }
+  editMode: boolean = false;
+  selectedUser: User = {
+    name: '',
+    street: '',
+    surname: '',
+    city: '',
+    zip: '',
+    house: 0,
+    yearOfBirth: 0,
+    apartment: 0,
+    phone: 0
+  };
+  onUserEdit(user: User){
+    this.editMode = !this.editMode;
+    this.selectedUser = user;
   }
 
   onUserRemoved(user: User) {
-    this.users = this.users.filter(u => u == user);
+    this.users = this.users.filter(u => u.name != user.name);
   }
 
-  // onEditUserPressed(user: User) {
-  //   console.log(user.name);
-  //   this.editedUser = user;
-  // }
+
+  onSendInput(user: User): void {
+    const index = this.users.findIndex(u => u.name == user.name);
+    console.log(index);
+    if(index == -1) {
+      this.users.push(user);
+    } else {
+      this.users[index] = user;
+    }
+  }
 }

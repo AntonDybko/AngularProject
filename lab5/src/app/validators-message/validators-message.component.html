@@ -1,0 +1,15 @@
+@if (control && control.touched) {
+    @if(control.errors?.['required']){
+        <div>Pole jest wymagane.</div>
+    }
+    @if(control.errors?.['minlength']){
+        <div>Pole musi mieć co najmniej 3 znaki.</div>
+    }
+    @if(control.errors?.['pattern']){
+        @if(pattern){
+            <div>{{ pattern }}</div>
+        } @else {
+            <div>Pierwsza litera musi być duża, tylko litery.</div>
+        }
+    }
+}
