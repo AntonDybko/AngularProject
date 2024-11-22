@@ -24,6 +24,11 @@ export class AppComponent {
     apartment: 0,
     phone: 0
   };
+
+  ngOnInit(){
+    console.log("init")
+  }
+
   onUserEdit(user: User){
     this.editMode = !this.editMode;
     this.selectedUser = user;
