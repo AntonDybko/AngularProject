@@ -31,7 +31,7 @@ export class AppComponent {
 
   onUserEdit(user: User){
     this.editMode = !this.editMode;
-    this.selectedUser = user;
+    this.selectedUser = {...user};
   }
 
   onUserRemoved(user: User) {

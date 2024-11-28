@@ -32,21 +32,7 @@ export class UserFormComponent {
         zip: this.user?.zip,
         city: this.user?.city
       })
-      this.clear();
+      form.reset();
     }
-  }
-
-  clear(){
-    this.user = {
-      name: '',
-      street: '',
-      surname: '',
-      city: '',
-      zip: '',
-      house: 0,
-      yearOfBirth: 0,
-      apartment: 0,
-      phone: 0
-    };
   }
 }
