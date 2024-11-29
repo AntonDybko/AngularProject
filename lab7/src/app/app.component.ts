@@ -1,5 +1,4 @@
-import { Component, Input } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, ComponentRef, ElementRef, Input, OnChanges, SimpleChanges, ViewChild, ViewChildren } from '@angular/core';
 import { ClockComponent } from './clock/clock.component';
 
 @Component({
@@ -10,5 +9,32 @@ import { ClockComponent } from './clock/clock.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  format: "12" | "24" = "12";
+  protected format: "12" | "24" = "24";
+  protected showClock: boolean = true;
+  @ViewChild("clock") clock!: ComponentRef<ClockComponent>;
+
+  ngOnInit(){
+    this.clock.onDestroy(() => {
+      console.log("great")
+    });
+  }
+
+  //afterviewshildren
+
+  // onCreateClock(){
+  //   this.onChanceClockStatus();
+  //   this.clock.nativeElement.
+  // }
+
+  // onDestroyClock(){
+  //   this.onChanceClockStatus();
+  // }
+
+  onChangeFormat(){
+    this.format = this.format == "12" ? "24" : "12";
+  }
+
+  onChanceClockStatus(){
+    this.showClock = !this.showClock;
+  }
 }
