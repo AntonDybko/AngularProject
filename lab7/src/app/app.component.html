@@ -7,5 +7,7 @@
     <button type="button" (click)="onChangeFormat()">Zmien format godziny</button>
     @if(showClock) {
         <app-clock [format]="format" #clock/>
+    } @else {
+        <div>Ostatnio wyswietlana godzina: {{ lastClockTime }}</div>
     }
 </div>

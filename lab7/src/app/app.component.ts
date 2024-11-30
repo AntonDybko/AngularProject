@@ -11,30 +11,17 @@ import { ClockComponent } from './clock/clock.component';
 export class AppComponent {
   protected format: "12" | "24" = "24";
   protected showClock: boolean = true;
-  @ViewChild("clock") clock!: ComponentRef<ClockComponent>;
-
-  ngOnInit(){
-    this.clock.onDestroy(() => {
-      console.log("great")
-    });
-  }
-
-  //afterviewshildren
-
-  // onCreateClock(){
-  //   this.onChanceClockStatus();
-  //   this.clock.nativeElement.
-  // }
-
-  // onDestroyClock(){
-  //   this.onChanceClockStatus();
-  // }
+  protected lastClockTime: string = '';
+  @ViewChild("clock") clock!: ClockComponent;
 
   onChangeFormat(){
     this.format = this.format == "12" ? "24" : "12";
   }
 
   onChanceClockStatus(){
+    if (this.showClock) {
+      this.lastClockTime = this.clock.time;
+    }
     this.showClock = !this.showClock;
   }
 }

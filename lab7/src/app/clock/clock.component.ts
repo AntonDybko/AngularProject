@@ -11,13 +11,12 @@ import { DatePipe } from '@angular/common';
 })
 export class ClockComponent implements OnInit {
   @Input({ required: true }) public format!: '12' | '24';
-  protected time: string = '';
+  public time: string = '';
   protected run: boolean = true;
   constructor(private datePipe: DatePipe){}
   
 
   ngOnInit() {
-    // console.log("create")
     this.createTime();
     setInterval(() => {
       if(this.run){
@@ -25,10 +24,6 @@ export class ClockComponent implements OnInit {
       }
     }, 1000)
   }
-
-  // ngOnDestroy(){
-  //   console.log("destroy")
-  // }
 
   createTime(){
     let curentDate = new Date();
