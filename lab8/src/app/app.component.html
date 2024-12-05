@@ -1,0 +1,17 @@
+<div class="container">
+  <app-user-form 
+      [editMode]="editMode"
+      (sendInput)="onSendInput($event)"
+      (editModeChanged)="editMode = $event"
+  />
+  <app-user-list 
+      [users]="users"
+      (userRemoved)="onUserRemoved($event)"
+      (editUserPressed)="onUserEdit($event)"
+  />
+  <div class="pagination">
+      <button (click)="goToPreviousPage()" [disabled]="currentPage === 1">Poprzednia</button>
+      <span>Strona {{ currentPage }} z {{ totalPages }}</span>
+      <button (click)="goToNextPage()" [disabled]="currentPage === totalPages">Następna</button>
+  </div>
+</div>

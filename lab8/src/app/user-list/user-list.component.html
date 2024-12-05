@@ -1,0 +1,19 @@
+<div>
+    <ul>
+        @for (user of users; track user.id) {
+            <li>
+                <div>{{ user.name | uppercase }}</div>
+                <div>{{ user.surname }}</div>
+                <ul>
+                    @for (address of user.addresses; track $index) {
+                        <li>{{ address.city }}, {{ address.street }}, {{ address.zip }}</li>
+                    }
+                </ul>
+            </li>
+            <div class="buttons">
+                <button (click)="editPost(user)">Edytuj</button>
+                <button (click)="removePost(user)">Usuń</button>
+            </div>
+        }
+    </ul>
+</div>

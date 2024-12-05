@@ -1,0 +1,35 @@
+<div>
+    <form [formGroup]="userForm"(ngSubmit)="onSumbit()">
+        <div>
+          <label for="name">Name:</label>
+          <input id="name" formControlName="name" type="text"/>
+        </div>
+      
+        <div>
+          <label for="surname">Surname:</label>
+          <input id="surname" formControlName="surname" type="text"/>
+        </div>
+      
+        <div>
+          <label for="email">Email:</label>
+          <input id="email" formControlName="email" type="text"/>
+        </div>
+        <h3>Adres</h3>
+        <div formArrayName="address">
+            @for (address of address.controls; track $index) {
+                <div [formGroupName]="$index">
+                    <label>Street:</label>
+                    <input formControlName="street" type="text"/>
+                    <label>City:</label>
+                    <input formControlName="city" type="text"/>
+                    <label>ZIP:</label>
+                    <input formControlName="zip" type="text"/>
+                    <button type="button" (click)="removeAddress($index)">Remove Address</button>
+                </div>
+            }
+        </div>
+      
+        <button type="button" (click)="addAddress()">Add Address</button>
+        <button type="submit" [disabled]="userForm.invalid">Submit</button>
+      </form>
+</div>
