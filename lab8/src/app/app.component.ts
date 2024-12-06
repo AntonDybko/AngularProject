@@ -3,6 +3,8 @@ import { UserListComponent } from './user-list/user-list.component';
 import { UserFormComponent } from './user-form/user-form.component';
 import { User } from './module/user.module';
 import { UserService } from './services/user.service';
+import { Address } from './module/address.module';
+import { RemoveAddressRequest } from './module/remove-address-request.module';
 
 @Component({
   selector: 'app-root',
@@ -43,6 +45,10 @@ export class AppComponent {
     this.loadPosts();
   }
 
+  onAddressRemoved(req: RemoveAddressRequest) {
+    this.userService.removeUserAddress(req);
+    this.loadPosts();
+  }
 
   onSendInput(user: User): void {
     console.log("plus user")

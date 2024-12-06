@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { User } from '../module/user.module';
 import { v4 as uuidv4 } from 'uuid';
+import { Address } from '../module/address.module';
 
 @Component({
   selector: 'app-user-form',
@@ -13,7 +14,7 @@ import { v4 as uuidv4 } from 'uuid';
 export class UserFormComponent {
   @Output() sendInput = new EventEmitter<User>();
   @Output() editModeChanged = new EventEmitter<boolean>();
-  //@Input({required: true}) user!: User;
+  @Input({required: true}) user!: User;
   userForm!: FormGroup<{
     name: FormControl<string | null>;
     surname: FormControl<string | null>;
@@ -30,9 +31,9 @@ export class UserFormComponent {
 
   ngOnInit(): void {
     this.userForm = this.formBuilder.group({
-      name: ['', [Validators.required]],
-      surname: ['', [Validators.required]],
-      email: ['', [Validators.required]],
+      name: [this.user.name, [Validators.required, Validators.minLength(3)]],
+      surname: [this.user.surname, [Validators.required, Validators.minLength(3)]],
+      email: [this.user.email, [Validators.required, Validators.email]],
       address: this.formBuilder.array<FormGroup<{
         street: FormControl<string | null>;
         city: FormControl<string | null>;
@@ -40,8 +41,11 @@ export class UserFormComponent {
       }>>([])
     });
 
-    console.log(this.userForm);
+    this.user.addresses.forEach(addres => {
+      this.addAddress(addres);
+    })
   }
+  //probably need to use ngOnChance or something like that in here
 
   get address(): FormArray<FormGroup<{
     street: FormControl<string | null>;
@@ -55,13 +59,25 @@ export class UserFormComponent {
     }>>;
   }
 
-  addAddress(): void {
+  addAddress(address?: Address): void {
+    this.verifyAddress(address);
     const addressGroup = this.formBuilder.group({
-      street: ['', [Validators.required]],
-      city: ['', [Validators.required]],
-      zip: ['', [Validators.required]],
+      street: [address?.street ?? '', [Validators.required]],//maybe remove ?? ''
+      city: [address?.city ?? '', [Validators.required]],
+      zip: [address?.zip ?? '', [Validators.required, Validators.pattern('^[0-9]{2}-[0-9]{3}$')]],
     });
     this.address.push(addressGroup);
+  }
+
+  verifyAddress(address?: Address) {
+    if(address){
+      let existingUser = this.user.addresses.find(a => a.id == address.id);
+      if(existingUser){
+        return false
+      }
+      return true;
+    }
+    return true;
   }
 
   removeAddress(index: number): void {
@@ -72,21 +88,21 @@ export class UserFormComponent {
   onSumbit(){
     if(this.userForm.valid) {
       const formValue = this.userForm.value;
-      //this.editMode = false;
       const addresses = formValue.address!.map((address: any) => ({
+        id: uuidv4(),
         street: address.street,
         city: address.city,
         zip: address.zip
       }));
 
       this.sendInput.emit({
-        id: uuidv4(),
+        id: this.user.id ?? uuidv4(),
         name: formValue.name ?? '',
         surname: formValue.surname ?? '',
         email: formValue.email ?? '',
         addresses: addresses
       })
-      this.userForm.reset();
+      this.clearForm();
     }
   }
 

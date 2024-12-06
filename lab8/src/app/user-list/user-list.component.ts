@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { User } from '../module/user.module';
-import { UpperCasePipe } from '@angular/common';
+import { Address } from '../module/address.module';
+import { RemoveAddressRequest } from '../module/remove-address-request.module';
 
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [UpperCasePipe],
+  imports: [],
   providers: [],
   templateUrl: './user-list.component.html',
   styleUrl: './user-list.component.scss'
@@ -13,13 +14,18 @@ import { UpperCasePipe } from '@angular/common';
 export class UserListComponent {
   @Input({required: true}) users?: User[];
   @Output() userRemoved = new EventEmitter<User>();
+  @Output() addressRemoved = new EventEmitter<Address>();
   @Output() editUserPressed = new EventEmitter<User>();
 
-  removePost(user: User) {
+  removeUser(user: User) {
     this.userRemoved.emit(user);
   }
 
-  editPost(user: User) {
+  editUser(user: User) {
     this.editUserPressed.emit(user);
+  }
+
+  removeAddress(req: RemoveAddressRequest) {
+    this.addressRemoved.emit(req);
   }
 }

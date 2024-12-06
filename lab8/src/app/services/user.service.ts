@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { User } from '../module/user.module';
+import { Address } from '../module/address.module';
+import { RemoveAddressRequest } from '../module/remove-address-request.module';
 
 @Injectable({
     providedIn: 'root',
@@ -33,7 +35,7 @@ export class UserService {
 
     addOrUpdateUser(user: User): void {
         const users = this.getUsers();
-        const index = users.findIndex(p => p.id === user.id);
+        const index = users.findIndex(u => u.id === user.id);
         if (index === -1) {
           users.push(user);
         } else {
@@ -44,7 +46,17 @@ export class UserService {
 
     removeUser(user: User): void {
         let users = this.getUsers();
-        users = users.filter(p => p.id !== user.id);
+        users = users.filter(u => u.id !== user.id);
+        this.saveUsers(users);
+    }
+
+    removeUserAddress(req: RemoveAddressRequest): void {
+        let users = this.getUsers();
+        //users = users.filter(u => u.id !== req.u);
+        users.map(u => {
+            u.addresses.filter(a => a.id != req.addressId);
+        })
+        //users.find() not sure if created new object or no
         this.saveUsers(users);
     }
 }
