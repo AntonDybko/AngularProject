@@ -1,21 +1,24 @@
-<div>
-    <ul>
-        @for (user of users; track user.id) {
-            <li>
+<div class="user-list">
+    <h2>Lista uzytkownikow</h2>
+    @for (user of users; track user.id) {
+        <div class="user-item">
+            <span>
                 <div>{{ user.name }} {{ user.surname }} ({{ user.email }})</div>
-                <ul>
-                    @for (address of user.addresses; track $index) {
-                        <li>
-                            <div>{{ address.city }}, {{ address.street }}, {{ address.zip }}</div>
-                            <button (click)="removeAddress(address)">Usuń</button>
-                        </li>
-                    }
-                </ul>
-            </li>
+                @if (user.addresses.length !== 0) {
+                    <h4>Adres:</h4>
+                }
+                @for (address of user.addresses; track $index) {
+                    <span class="address-item">
+                        <div>{{ address.street }}</div>
+                        <div>{{ address.zip }} {{ address.city }}</div>
+                        <button (click)="removeAddress({addressId: address.id, userId: user.id})">Usuń</button>
+                    </span>
+                }
+            </span>
             <div class="buttons">
                 <button (click)="editUser(user)">Edytuj</button>
                 <button (click)="removeUser(user)">Usuń</button>
             </div>
-        }
-    </ul>
+        </div>
+    }
 </div>

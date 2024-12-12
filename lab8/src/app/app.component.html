@@ -11,9 +11,4 @@
       (userRemoved)="onUserRemoved($event)"
       (editUserPressed)="onUserEdit($event)"
   />
-  <div class="pagination">
-      <button (click)="goToPreviousPage()" [disabled]="currentPage === 1">Poprzednia</button>
-      <span>Strona {{ currentPage }} z {{ totalPages }}</span>
-      <button (click)="goToNextPage()" [disabled]="currentPage === totalPages">Następna</button>
-  </div>
 </div>

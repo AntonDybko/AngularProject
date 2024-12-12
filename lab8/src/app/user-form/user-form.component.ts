@@ -1,17 +1,18 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ChangeDetectorRef } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { User } from '../module/user.module';
 import { v4 as uuidv4 } from 'uuid';
 import { Address } from '../module/address.module';
+import { ValidatorsMessageComponent } from '../validators-message/validators-message.component';
 
 @Component({
   selector: 'app-user-form',
   standalone: true,
-  imports: [ ReactiveFormsModule ],
+  imports: [ ReactiveFormsModule, ValidatorsMessageComponent ],
   templateUrl: './user-form.component.html',
   styleUrl: './user-form.component.scss'
 })
-export class UserFormComponent {
+export class UserFormComponent implements OnInit, OnChanges{
   @Output() sendInput = new EventEmitter<User>();
   @Output() editModeChanged = new EventEmitter<boolean>();
   @Input({required: true}) user!: User;
@@ -27,44 +28,47 @@ export class UserFormComponent {
   }>
   @Input({required: true}) editMode!: boolean;
 
-  public constructor(private formBuilder: FormBuilder){}
+  constructor(private formBuilder: FormBuilder, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.userForm = this.formBuilder.group({
       name: [this.user.name, [Validators.required, Validators.minLength(3)]],
       surname: [this.user.surname, [Validators.required, Validators.minLength(3)]],
       email: [this.user.email, [Validators.required, Validators.email]],
-      address: this.formBuilder.array<FormGroup<{
-        street: FormControl<string | null>;
-        city: FormControl<string | null>;
-        zip: FormControl<string | null>;
-      }>>([])
+      address: this.formBuilder.array<FormGroup>([])
+    });
+  }
+  
+  ngOnChanges(): void {
+    if (this.userForm && this.user) {
+      this.populateForm(this.user);
+    }
+  }
+
+  populateForm(user: User): void {
+    this.userForm.patchValue({
+      name: user.name,
+      surname: user.surname,
+      email: user.email
     });
 
-    this.user.addresses.forEach(addres => {
-      this.addAddress(addres);
-    })
+    this.address.clear();
+    this.cdr.detectChanges();
+    this.user.addresses.forEach((address) => {
+      this.addAddress(address);
+    });
   }
-  //probably need to use ngOnChance or something like that in here
 
-  get address(): FormArray<FormGroup<{
-    street: FormControl<string | null>;
-    city: FormControl<string | null>;
-    zip: FormControl<string | null>;
-  }>> {
-    return this.userForm.controls.address as FormArray<FormGroup<{
-      street: FormControl<string | null>;
-      city: FormControl<string | null>;
-      zip: FormControl<string | null>;
-    }>>;
+  get address(): FormArray{
+    return this.userForm.get('address') as FormArray;
   }
 
   addAddress(address?: Address): void {
     this.verifyAddress(address);
     const addressGroup = this.formBuilder.group({
-      street: [address?.street ?? '', [Validators.required]],//maybe remove ?? ''
-      city: [address?.city ?? '', [Validators.required]],
-      zip: [address?.zip ?? '', [Validators.required, Validators.pattern('^[0-9]{2}-[0-9]{3}$')]],
+      street: [address?.street, [Validators.required]],
+      city: [address?.city, [Validators.required]],
+      zip: [address?.zip, [Validators.required, Validators.pattern('^[0-9]{2}-[0-9]{3}$')]],
     });
     this.address.push(addressGroup);
   }
@@ -88,15 +92,15 @@ export class UserFormComponent {
   onSumbit(){
     if(this.userForm.valid) {
       const formValue = this.userForm.value;
-      const addresses = formValue.address!.map((address: any) => ({
+      const addresses = formValue.address?.map((address: any) => ({
         id: uuidv4(),
         street: address.street,
         city: address.city,
         zip: address.zip
-      }));
+      })) ?? [];
 
       this.sendInput.emit({
-        id: this.user.id ?? uuidv4(),
+        id: (this.user.id && this.user.id !== '') ? this.user.id : uuidv4(),
         name: formValue.name ?? '',
         surname: formValue.surname ?? '',
         email: formValue.email ?? '',
@@ -107,8 +111,20 @@ export class UserFormComponent {
   }
 
   clearForm(){
-    this.userForm.reset();
     this.editMode = false;
+    this.userForm.reset();
+    this.address.clear();
+    this.clearUser();
     this.editModeChanged.emit(this.editMode);
+  }
+
+  clearUser(){
+    this.user = {
+      id: '',
+      name: '',
+      surname: '',
+      email: '',
+      addresses: []
+    };
   }
 }

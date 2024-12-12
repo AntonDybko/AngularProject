@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { User } from '../module/user.module';
-import { Address } from '../module/address.module';
 import { RemoveAddressRequest } from '../module/remove-address-request.module';
 
 @Component({
@@ -14,7 +13,7 @@ import { RemoveAddressRequest } from '../module/remove-address-request.module';
 export class UserListComponent {
   @Input({required: true}) users?: User[];
   @Output() userRemoved = new EventEmitter<User>();
-  @Output() addressRemoved = new EventEmitter<Address>();
+  @Output() addressRemoved = new EventEmitter<RemoveAddressRequest>();
   @Output() editUserPressed = new EventEmitter<User>();
 
   removeUser(user: User) {

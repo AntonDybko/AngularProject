@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { User } from '../module/user.module';
-import { Address } from '../module/address.module';
 import { RemoveAddressRequest } from '../module/remove-address-request.module';
 
 @Injectable({
@@ -8,25 +7,12 @@ import { RemoveAddressRequest } from '../module/remove-address-request.module';
 })  
 export class UserService { 
     private storageKey: string = 'posts';
-    private pageSize: number = 3;
 
     getUsers(): User[] {
         const users = localStorage.getItem(this.storageKey);
         let parsedPosts: User[] = users ? JSON.parse(users) : [];
 
         return parsedPosts;
-    }
-
-    getUsersPage(page: number): User[] {
-        const users = this.getUsers();
-        const start = (page - 1) * this.pageSize;
-        const end = page * this.pageSize;
-        return users.slice(start, end);
-    }
-
-    getTotalPages(): number {
-        const users = this.getUsers();
-        return Math.ceil(users.length / this.pageSize);
     }
 
     saveUsers(users: User[]): void {
@@ -52,11 +38,11 @@ export class UserService {
 
     removeUserAddress(req: RemoveAddressRequest): void {
         let users = this.getUsers();
-        //users = users.filter(u => u.id !== req.u);
-        users.map(u => {
-            u.addresses.filter(a => a.id != req.addressId);
-        })
-        //users.find() not sure if created new object or no
-        this.saveUsers(users);
+        const user = users.find(u => u.id === req.userId);
+
+        if (user) {
+            user.addresses = user.addresses.filter(a => a.id !== req.addressId);
+            this.saveUsers(users);
+        }
     }
 }

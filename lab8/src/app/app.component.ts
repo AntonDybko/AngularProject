@@ -3,7 +3,6 @@ import { UserListComponent } from './user-list/user-list.component';
 import { UserFormComponent } from './user-form/user-form.component';
 import { User } from './module/user.module';
 import { UserService } from './services/user.service';
-import { Address } from './module/address.module';
 import { RemoveAddressRequest } from './module/remove-address-request.module';
 
 @Component({
@@ -23,16 +22,13 @@ export class AppComponent {
     email: '',
     addresses: []
   };
-  currentPage: number = 1;
-  totalPages: number = 0;
 
   constructor(private userService: UserService) {
     this.loadPosts();
   }
 
   loadPosts() {
-    this.users = this.userService.getUsersPage(this.currentPage);
-    this.totalPages = this.userService.getTotalPages();
+    this.users = this.userService.getUsers();
   }
 
   onUserEdit(user: User){
@@ -51,22 +47,8 @@ export class AppComponent {
   }
 
   onSendInput(user: User): void {
-    console.log("plus user")
     this.userService.addOrUpdateUser(user);
+    this.selectedUser
     this.loadPosts();
-  }
-
-  goToPreviousPage() {
-    if (this.currentPage > 1) {
-      this.currentPage--;
-      this.loadPosts();
-    }
-  }
-
-  goToNextPage() {
-    if (this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loadPosts();
-    }
   }
 }
