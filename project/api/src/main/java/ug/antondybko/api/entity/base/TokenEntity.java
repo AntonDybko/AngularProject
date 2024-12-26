@@ -1,6 +1,5 @@
 package ug.antondybko.api.entity.base;
 
-import com.ventionteams.medfast.entity.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -9,6 +8,7 @@ import jakarta.persistence.MappedSuperclass;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import ug.antondybko.api.entity.User;
 
 /**
  * Base token with common fields for all token entities.

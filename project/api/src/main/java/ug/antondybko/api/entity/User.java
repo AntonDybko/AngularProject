@@ -1,8 +1,12 @@
 package ug.antondybko.api.entity;
 
 import jakarta.persistence.*;
+import java.util.Collection;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import ug.antondybko.api.entity.base.BaseEntity;
 
 /**
  * Application user entity class.
@@ -15,7 +19,7 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 @Table(name = "users", schema = "public")
-public class User {
+public class User extends BaseEntity implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,11 +31,18 @@ public class User {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Column(name = "enabled", nullable = false)
-    private Boolean enabled;
-
     @EqualsAndHashCode.Exclude
     @OneToOne
     @JoinColumn(name = "person_id", nullable = false)
     private Person person;
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return null;
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
 }

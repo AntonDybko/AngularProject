@@ -1,7 +1,6 @@
 package ug.antondybko.api.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ventionteams.medfast.dto.response.StandardizedResponse;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,6 +15,7 @@ import org.springframework.security.authentication.InsufficientAuthenticationExc
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import ug.antondybko.api.dto.response.StandardizedResponse;
 
 /**
  * A filter that handles exceptions thrown during request processing.

@@ -1,6 +1,5 @@
 package ug.antondybko.api.config.audit;
 
-import com.ventionteams.medfast.entity.User;
 import jakarta.validation.constraints.NotNull;
 import java.util.Optional;
 import org.springframework.context.annotation.Bean;
@@ -10,6 +9,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import ug.antondybko.api.entity.User;
 
 /**
  * Jpa auditor configuration class. Provides the auditor that will be written to the created_by and

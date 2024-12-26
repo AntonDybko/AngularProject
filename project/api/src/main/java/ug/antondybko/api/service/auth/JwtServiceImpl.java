@@ -1,7 +1,5 @@
 package ug.antondybko.api.service.auth;
 
-import com.ventionteams.medfast.config.properties.TokenConfig;
-import com.ventionteams.medfast.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -19,6 +17,8 @@ import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import ug.antondybko.api.config.properties.TokenConfig;
+import ug.antondybko.api.entity.User;
 
 /**
  * JWT service responsible for generating and validating JWT tokens.
@@ -47,7 +47,6 @@ public class JwtServiceImpl implements JwtService {
     Map<String, Object> claims = new HashMap<>();
     claims.put("id", userDetails.getId());
     claims.put("email", userDetails.getEmail());
-    claims.put("role", userDetails.getRole());
     return generateToken(claims, userDetails);
   }
 

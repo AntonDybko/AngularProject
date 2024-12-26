@@ -1,10 +1,5 @@
 package ug.antondybko.api.filter;
 
-import com.ventionteams.medfast.entity.User;
-import com.ventionteams.medfast.exception.auth.InvalidAuthorizationTokenException;
-import com.ventionteams.medfast.repository.RefreshTokenRepository;
-import com.ventionteams.medfast.repository.UserRepository;
-import com.ventionteams.medfast.service.auth.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +9,11 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.logout.LogoutHandler;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import ug.antondybko.api.entity.User;
+import ug.antondybko.api.exception.auth.InvalidAuthorizationTokenException;
+import ug.antondybko.api.repository.RefreshTokenRepository;
+import ug.antondybko.api.repository.UserRepository;
+import ug.antondybko.api.service.auth.JwtService;
 
 /**
  * Custom logout handler for managing user logouts by invalidating JWT tokens and removing

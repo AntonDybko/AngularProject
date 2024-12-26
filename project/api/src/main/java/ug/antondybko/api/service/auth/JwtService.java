@@ -1,7 +1,7 @@
 package ug.antondybko.api.service.auth;
 
-import com.ventionteams.medfast.entity.User;
 import org.springframework.security.core.userdetails.UserDetails;
+import ug.antondybko.api.entity.User;
 
 /**
  * Service for interacting with {@link JwtServiceImpl} for generating and validating JWT tokens.

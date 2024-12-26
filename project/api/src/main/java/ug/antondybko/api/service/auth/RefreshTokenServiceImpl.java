@@ -1,12 +1,5 @@
 package ug.antondybko.api.service.auth;
 
-import com.ventionteams.medfast.config.properties.TokenConfig;
-import com.ventionteams.medfast.dto.request.RefreshTokenRequest;
-import com.ventionteams.medfast.dto.response.JwtAuthenticationResponse;
-import com.ventionteams.medfast.entity.RefreshToken;
-import com.ventionteams.medfast.exception.auth.TokenExpiredException;
-import com.ventionteams.medfast.repository.RefreshTokenRepository;
-import com.ventionteams.medfast.repository.UserRepository;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
@@ -16,6 +9,13 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ug.antondybko.api.config.properties.TokenConfig;
+import ug.antondybko.api.dto.request.RefreshTokenRequest;
+import ug.antondybko.api.dto.response.JwtAuthenticationResponse;
+import ug.antondybko.api.entity.RefreshToken;
+import ug.antondybko.api.exception.auth.TokenExpiredException;
+import ug.antondybko.api.repository.RefreshTokenRepository;
+import ug.antondybko.api.repository.UserRepository;
 
 /**
  * Service responsible for handling refresh token operations.

@@ -1,9 +1,9 @@
 package ug.antondybko.api.service.auth;
 
-import com.ventionteams.medfast.dto.request.RefreshTokenRequest;
-import com.ventionteams.medfast.dto.response.JwtAuthenticationResponse;
-import com.ventionteams.medfast.entity.RefreshToken;
 import org.springframework.security.core.userdetails.UserDetails;
+import ug.antondybko.api.dto.request.RefreshTokenRequest;
+import ug.antondybko.api.dto.response.JwtAuthenticationResponse;
+import ug.antondybko.api.entity.RefreshToken;
 
 /**
  * Service for interacting with {@link RefreshTokenServiceImpl} for handling refresh token

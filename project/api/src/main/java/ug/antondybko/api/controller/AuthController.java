@@ -15,9 +15,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ug.antondybko.api.dto.request.RefreshTokenRequest;
+import ug.antondybko.api.dto.request.SignInRequest;
+import ug.antondybko.api.dto.request.SignUpRequest;
+import ug.antondybko.api.dto.response.JwtAuthenticationResponse;
+import ug.antondybko.api.dto.response.StandardizedResponse;
 import ug.antondybko.api.service.auth.AuthenticationService;
 import ug.antondybko.api.service.auth.RefreshTokenService;
-import ug.antondybko.api.service.auth.VerificationTokenService;
 
 /**
  * Authentication controller that handles sign up, sign in, refresh token, verify email and
@@ -33,7 +37,6 @@ public class AuthController {
 
   private final AuthenticationService authenticationService;
   private final RefreshTokenService refreshTokenService;
-  private final VerificationTokenService verificationTokenService;
 
   /**
    * Sign up a user.
@@ -41,7 +44,7 @@ public class AuthController {
   @Operation(summary = "Sign up")
   @PostMapping("/signup")
   public ResponseEntity<StandardizedResponse<String>> signUp(
-      @RequestBody @Valid PatientRegistrationRequest request)
+      @RequestBody @Valid SignUpRequest request)
       throws MessagingException {
     StandardizedResponse<String> response;
 
@@ -86,42 +89,6 @@ public class AuthController {
         refreshResponse,
         HttpStatus.OK.value(),
         "Refreshing token successful");
-
-    return ResponseEntity.status(response.getStatus()).body(response);
-  }
-
-  /**
-   * Verify email address.
-   */
-  @Operation(summary = "Verify email address")
-  @PostMapping("/verify")
-  public ResponseEntity<StandardizedResponse<String>> verifyUser(
-      @Email @RequestParam("email") String email, @RequestParam("code") String code) {
-    StandardizedResponse<String> response;
-
-    verificationTokenService.verify(email, code);
-    response = StandardizedResponse.ok(
-        null,
-        HttpStatus.OK.value(),
-        "Your account is verified");
-
-    return ResponseEntity.status(response.getStatus()).body(response);
-  }
-
-  /**
-   * Request another verification email.
-   */
-  @Operation(summary = "Request another verification email")
-  @PostMapping("/reverify")
-  public ResponseEntity<StandardizedResponse<String>> reverifyUser(
-      @Email @RequestParam("email") String email) throws MessagingException {
-    StandardizedResponse<String> response;
-
-    authenticationService.sendVerificationEmail(email);
-    response = StandardizedResponse.ok(
-        null,
-        HttpStatus.OK.value(),
-        "Another email has been sent to your email");
 
     return ResponseEntity.status(response.getStatus()).body(response);
   }

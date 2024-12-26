@@ -1,9 +1,5 @@
 package ug.antondybko.api.advice;
 
-import com.ventionteams.medfast.dto.request.EmailRequest;
-import com.ventionteams.medfast.dto.request.PatientRegistrationRequest;
-import com.ventionteams.medfast.dto.request.SetPermanentPasswordRequest;
-import com.ventionteams.medfast.dto.request.SignUpRequest;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import org.springframework.core.MethodParameter;
@@ -13,6 +9,8 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.servlet.mvc.method.annotation.RequestBodyAdvice;
+import ug.antondybko.api.dto.request.EmailRequest;
+import ug.antondybko.api.dto.request.SignUpRequest;
 
 /**
  * Intercepts requests to set an data in contextHolder.
@@ -23,9 +21,7 @@ public class CustomRequestBodyAdvice implements RequestBodyAdvice {
   @Override
   public boolean supports(MethodParameter methodParameter, Type targetType,
       Class<? extends HttpMessageConverter<?>> converterType) {
-    return SignUpRequest.class.isAssignableFrom(methodParameter.getParameterType())
-        || PatientRegistrationRequest.class.isAssignableFrom(methodParameter.getParameterType())
-        || SetPermanentPasswordRequest.class.isAssignableFrom(methodParameter.getParameterType());
+    return SignUpRequest.class.isAssignableFrom(methodParameter.getParameterType());
   }
 
   @Override

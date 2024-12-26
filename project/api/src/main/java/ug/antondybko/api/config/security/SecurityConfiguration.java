@@ -2,13 +2,6 @@ package ug.antondybko.api.config.security;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
 
-import com.ventionteams.medfast.enums.Role;
-import com.ventionteams.medfast.filter.CustomAccessDeniedHandler;
-import com.ventionteams.medfast.filter.CustomLogoutHandler;
-import com.ventionteams.medfast.filter.FilterChainExceptionHandler;
-import com.ventionteams.medfast.filter.JwtAuthenticationEntryPoint;
-import com.ventionteams.medfast.filter.JwtAuthenticationFilter;
-import com.ventionteams.medfast.service.UserService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -28,6 +21,12 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.filter.CorsFilter;
+import ug.antondybko.api.filter.CustomAccessDeniedHandler;
+import ug.antondybko.api.filter.CustomLogoutHandler;
+import ug.antondybko.api.filter.FilterChainExceptionHandler;
+import ug.antondybko.api.filter.JwtAuthenticationEntryPoint;
+import ug.antondybko.api.filter.JwtAuthenticationFilter;
+import ug.antondybko.api.service.UserService;
 
 /**
  * Security configuration for Spring Security. Configures the security filter chain and the JWT
@@ -63,17 +62,8 @@ public class SecurityConfiguration {
           return corsConfiguration;
         }))
         .authorizeHttpRequests(request -> request
-            .requestMatchers("/api/doctor/settings/password/permanent-password")
+            .requestMatchers("/api/game/*")
             .permitAll()
-            .requestMatchers("/api/patient/test-appointments/generate", "/api/admin-console/**",
-                "/api/locations", "/api/specializations")
-            .hasRole(Role.ADMIN.name())
-            .requestMatchers("/api/doctors/*/appointments/occupied",
-                "/api/available-locations", "/api/services/recommendations", "/api/patient/*")
-            .hasRole(Role.PATIENT.name())
-            .requestMatchers("/api/user/settings/password")
-            .hasAnyRole(Role.PATIENT.name(), Role.DOCTOR.name())
-            .requestMatchers("/auth/**", "/error/**").permitAll()
             .requestMatchers("/swagger-ui/**", "/swagger-resources/*", "/v3/api-docs/**")
             .permitAll()
             .anyRequest().authenticated())

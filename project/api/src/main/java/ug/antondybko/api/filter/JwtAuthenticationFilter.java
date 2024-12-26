@@ -1,7 +1,5 @@
 package ug.antondybko.api.filter;
 
-import com.ventionteams.medfast.service.UserService;
-import com.ventionteams.medfast.service.auth.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +16,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import ug.antondybko.api.service.UserService;
+import ug.antondybko.api.service.auth.JwtService;
 
 /**
  * JWT authentication filter that handles the JWT token and authenticates the user.
