@@ -1,0 +1,15 @@
+<div>
+    <div>
+        Id: {{ book.id }}
+    </div>
+    <div>
+        Title: {{ book.title }}
+    </div>
+    <div>
+        Author: {{ book.author }}
+    </div>
+    <div class="nav">
+        <a routerLink="../../{{ book.id }}/form">Edit</a>
+        <button (click)="deleteBook(book.id)" class="link-button">Delete</button>
+    </div>
+</div>

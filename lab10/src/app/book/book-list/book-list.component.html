@@ -1,0 +1,27 @@
+@for (book of books; track book.id) {
+    <table>
+        <thead>
+            <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td class="nav actions">
+                    <a routerLink="../{{ book.id }}/details" class="link-button">Details</a>
+                    <a routerLink="../{{ book.id }}/form" class="link-button">Edit</a>
+                    <button (click)="deleteBook(book.id)" class="link-button">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+@if (books?.length == 0) {
+    <div>Add books to display them.</div>
+}  
