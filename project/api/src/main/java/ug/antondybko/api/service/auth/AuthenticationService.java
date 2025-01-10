@@ -3,6 +3,7 @@ package ug.antondybko.api.service.auth;
 import jakarta.mail.MessagingException;
 import ug.antondybko.api.dto.request.SignInRequest;
 import ug.antondybko.api.dto.request.SignUpRequest;
+import ug.antondybko.api.dto.response.JwtAuthenticationResponse;
 import ug.antondybko.api.dto.response.SignInResponse;
 
 /**
@@ -26,5 +27,5 @@ public interface AuthenticationService {
    * @param request The request to process
    * @return Refreshed token and JWT
    */
-  SignInResponse signIn(SignInRequest request);
+  JwtAuthenticationResponse signIn(SignInRequest request);
 }

@@ -62,8 +62,7 @@ public class SecurityConfiguration {
           return corsConfiguration;
         }))
         .authorizeHttpRequests(request -> request
-            .requestMatchers("/api/game/*")
-            .permitAll()
+                .requestMatchers("/auth/**", "/error/**").permitAll()
             .requestMatchers("/swagger-ui/**", "/swagger-resources/*", "/v3/api-docs/**")
             .permitAll()
             .anyRequest().authenticated())

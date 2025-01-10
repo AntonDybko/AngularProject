@@ -1,0 +1,12 @@
+@if(isSignedIn()) {
+    <nav class="navbar">
+        <ul class="right-links">
+            <li>
+                <a class="profile-btn" routerLink="/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                    {{ currentUser?.email }}
+                </a>
+            </li>
+          <li><a (click)="signOut()" class="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+}

@@ -42,11 +42,11 @@ CREATE TABLE persons
   name               VARCHAR(50)                             NOT NULL,
   surname            VARCHAR(50)                             NOT NULL,
   birth_date         DATE                                    NOT NULL,
+  phone              VARCHAR(11)                             NOT NULL,
   created_date       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   last_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   created_by         VARCHAR(50),
   last_modified_by   VARCHAR(50),
-  phone              VARCHAR(11),
 
   CONSTRAINT person_pkey PRIMARY KEY (id)
 );

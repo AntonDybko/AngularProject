@@ -1,6 +1,5 @@
 plugins {
 	java
-	checkstyle
 	id("org.springframework.boot") version "3.4.1"
 	id("io.spring.dependency-management") version "1.1.7"
 }
@@ -38,7 +37,6 @@ dependencies {
 	implementation("org.projectlombok:lombok")
 	implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
 	implementation("org.apache.pdfbox:pdfbox:2.0.32")
-	checkstyle("com.puppycrawl.tools:checkstyle:10.17.0")
 	annotationProcessor("org.projectlombok:lombok")
 	implementation("org.passay:passay:1.6.4")
 	implementation("com.itextpdf:itext7-core:8.0.3")
@@ -48,6 +46,10 @@ dependencies {
 	implementation("org.liquibase:liquibase-core:4.28.0")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	runtimeOnly("org.postgresql:postgresql")
+}
+
+configurations.all {
+	exclude(module = "spring-boot-starter-logging")
 }
 
 tasks.withType<Test> {

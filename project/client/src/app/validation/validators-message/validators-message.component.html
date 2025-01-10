@@ -1,0 +1,26 @@
+@if (control && control.touched) {
+    <div class="text-danger">
+        @if (control.errors?.['required']){
+            This field is required.
+        }
+        @if (control.errors?.['minlength']){
+            This field is too short.
+        }
+        @if (control.errors?.['maxlength']){
+            This field is too long.
+        }
+        @if (control.errors?.['invalidPassword']){
+            Please enter a valid password. It must container at least 1 uppercase and lowercase letters, 
+                at least 1 number and special character
+        }
+        @if (control.errors?.['invalidPhone']){
+            Please enter a valid phone number. It must contain 11 numbers.
+        }
+        @if (control.errors?.['invalidEmail']){
+            Please enter a valid email.
+        }
+        @if (control.errors?.['invalidDate']){
+            Date must be before today.
+        }
+    </div>
+}

@@ -1,0 +1,59 @@
+<div class="form-container">
+    <form class="form" [formGroup]="editProfileForm" (ngSubmit)="onSubmit()">
+        <h2>Your profile</h2>
+        
+        <div class="form-group">
+            <label for="email">Email: {{ userDetails?.email }}</label>
+        </div>
+
+        <div class="form-group">
+            <label for="name">Name: {{ userDetails?.name }}</label>
+            @if (isEditMode){
+                <input id="name" class="form-control" formControlName="name" type="text" />
+                <app-validators-message [control]="editProfileForm.get('name')!"></app-validators-message>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="surname">Surname: {{ userDetails?.surname }}</label>
+            @if (isEditMode){
+                <input id="surname" class="form-control" formControlName="surname" type="text" />
+                <app-validators-message [control]="editProfileForm.get('surname')!"></app-validators-message>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="birthDate">Date of birth: {{ userDetails?.birthDate }}</label>
+            @if (isEditMode){
+                <input id="birthDate" class="form-control" formControlName="birthDate" type="date" />
+                <app-validators-message [control]="editProfileForm.get('birthDate')!"></app-validators-message>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone: {{ userDetails?.phone }}</label>
+            @if (isEditMode){
+                <input id="phone" class="form-control" formControlName="phone" type="text" />
+                <app-validators-message [control]="editProfileForm.get('phone')!"></app-validators-message>
+            }
+        </div>
+
+        @if(isEditMode){
+            <button type="submit" 
+                class="submit-btn" 
+                [disabled]="editProfileForm.invalid || !(hasChanges.name || hasChanges.surname || hasChanges.birthDate || hasChanges.phone)">
+                Save changes
+            </button>
+        }
+
+        <div class="button-set">
+            <p class="small-link">
+                <button type="button" class="link-button" (click)="changeEditMode()">{{ isEditMode ? "Cancel" : "Edit"}}</button>
+            </p>
+            <p class="small-link">
+                <a [routerLink]="'/profile/password/change'">Change password</a>
+            </p>
+        </div>
+    </form>
+</div>
+

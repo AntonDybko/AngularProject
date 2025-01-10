@@ -49,7 +49,7 @@ public class FilterChainExceptionHandler extends OncePerRequestFilter {
       handleException(
           response,
           ex,
-          HttpStatus.NOT_FOUND,
+          HttpStatus.UNAUTHORIZED,
           "Authentication failed: User not found. "
               + "The provided credentials do not match any existing user accounts in the system."
       );

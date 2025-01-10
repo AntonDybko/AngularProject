@@ -12,6 +12,7 @@ import ug.antondybko.api.config.properties.MessagesConfig;
 import ug.antondybko.api.config.properties.TokenConfig;
 import ug.antondybko.api.dto.request.SignInRequest;
 import ug.antondybko.api.dto.request.SignUpRequest;
+import ug.antondybko.api.dto.response.JwtAuthenticationResponse;
 import ug.antondybko.api.dto.response.SignInResponse;
 import ug.antondybko.api.entity.User;
 import ug.antondybko.api.service.UserService;
@@ -43,7 +44,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
   }
 
   @Override
-  public SignInResponse signIn(SignInRequest request) {
+  public JwtAuthenticationResponse signIn(SignInRequest request) {
     authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(),
         request.getPassword()));
     User userDetails = (User) userService
@@ -51,7 +52,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         .loadUserByUsername(request.getEmail());
 
     log.info("Accepted sign in request for user with email {}", request.getEmail());
-    return SignInResponse.builder()
+    return JwtAuthenticationResponse.builder()
         .accessToken(jwtService.generateToken(userDetails))
         .refreshToken((refreshTokenService.generateToken(userDetails)).getToken())
         .expiresIn(tokenConfig.timeout().access())

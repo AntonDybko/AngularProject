@@ -1,0 +1,46 @@
+<div class="signup-form-container">
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+        <h2>Sign Up</h2>
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" class="form-control" formControlName="email" type="email" />
+            <app-validators-message [control]="signupForm.get('email')!"></app-validators-message>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" class="form-control" formControlName="password" type="password" />
+            <app-validators-message [control]="signupForm.get('password')!"></app-validators-message>
+        </div>
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" class="form-control" formControlName="name" type="text" />
+            <app-validators-message [control]="signupForm.get('name')!"></app-validators-message>
+        </div>
+
+        <div class="form-group">
+            <label for="surname">Surname</label>
+            <input id="surname" class="form-control" formControlName="surname" type="text" />
+            <app-validators-message [control]="signupForm.get('surname')!"></app-validators-message>
+        </div>
+
+        <div class="form-group">
+            <label for="birthDate">birthDate</label>
+            <input id="birthDate" class="form-control" formControlName="birthDate" type="date" />
+            <app-validators-message [control]="signupForm.get('birthDate')!"></app-validators-message>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input id="phone" class="form-control" formControlName="phone" type="text" />
+            <app-validators-message [control]="signupForm.get('phone')!"></app-validators-message>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="signupForm.invalid">Sign Up</button>
+        <p class="small-link">
+            Already have an account? <a [routerLink]="'/signin'">Sign In</a>
+        </p>
+    </form>
+</div>
