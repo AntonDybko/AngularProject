@@ -1,0 +1,18 @@
+<div>
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+        <h2>Dane uzytkownika</h2>
+        <div>
+            <span>
+                <label>Title</label>
+                <input id="title" formControlName="title" type="text"/>
+            </span>
+            <span>
+                <label>Author</label>
+                <input id="author" formControlName="author" type="text"/>
+            </span>
+        </div>
+        <div>
+            <button type="submit" [disabled]="bookForm.invalid">{{ id ? "Edit" : "Add"}}</button>
+        </div>
+    </form>
+</div>
