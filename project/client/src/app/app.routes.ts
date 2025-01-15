@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guard/auth.guard';
 import { redirectIfAuthenticatedGuard } from './guard/redirect-if-authenticated.guard';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 export const routes: Routes = [
   {
@@ -32,5 +33,6 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./games/games.routes').then((m) => m.GAMES_ROUTES),
     canActivate: [authGuard]
-  }
+  },
+  { path: '**', component: PageNotFoundComponent }
 ];

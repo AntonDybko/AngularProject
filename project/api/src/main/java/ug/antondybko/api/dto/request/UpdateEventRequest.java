@@ -3,6 +3,7 @@ package ug.antondybko.api.dto.request;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Null;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,8 +23,8 @@ import java.time.LocalDate;
 public class UpdateEventRequest {
 
     @Schema(description = "Game id", example = "10")
-    @NotNull(message = "Id must not be null")
-    private long id;
+//    @NotNull(message = "Id must not be null")
+    private Long id;
 
     @Schema(description = "Event name", example = "Tournament")
     @Size(

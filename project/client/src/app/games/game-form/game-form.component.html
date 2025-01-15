@@ -26,7 +26,7 @@
             <app-validators-message [control]="gameForm.get('publishingDate')!"/>
         </div>
       </div>
-      <h3>Adres</h3>
+      <h2>Events</h2>
       <div formArrayName="events">
           @for (event of events.controls; track $index) {
               <div [formGroupName]="$index" class="form-group">
@@ -49,15 +49,17 @@
                     <button type="button" class="link-button" (click)="removeEvent($index)">Remove</button>
                 </p>
               </div>
+              <hr>
           }
           <p class="small-link">
-            <button type="button" class="link-button" (click)="addEvent()">Add event</button>
+            <button type="button" class="link-button" (click)="addNewEvent()">Add event</button>
           </p>
       </div>
     
       <div class="button-set">
         <p class="small-link">
-            <button class="submit-btn" type="submit" [disabled]="gameForm.invalid">{{ id ? 'Edit' : 'Create'}} game</button>
+            <button class="submit-btn" type="submit" 
+            [disabled]="gameForm.invalid">{{ id ? 'Edit' : 'Create'}} game</button>
         </p>
         <p class="small-link">
             <button class="submit-btn" type="button" (click)="clearForm()">Clear</button>

@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@Schema(description = "Response with game and it's events")
+@Schema(description = "Response with game")
 public class GameResponse {
 
     @Schema(description = "Game id", example = "10")

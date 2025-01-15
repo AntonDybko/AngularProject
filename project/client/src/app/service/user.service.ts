@@ -37,6 +37,8 @@ export class UserService {
   }
 
   public update(request: EditProfileRequestDto): Observable<UserInfoResponse | null> {
+    console.log(request);
+
     return this.httpClient.put<StandardizedResponse<UserInfoResponse>>(`${this.apiUrl}/profile/info`, request)
       .pipe(
         map((response) => {

@@ -23,6 +23,7 @@ public class GameToResponseMapper implements Function<List<Game>,
                         .author(g.getAuthor())
                         .title(g.getTitle())
                         .price(g.getPrice())
+                        .publishingDate(g.getPublishingDate())
                         .build())
                 .collect(Collectors.toList());
     }

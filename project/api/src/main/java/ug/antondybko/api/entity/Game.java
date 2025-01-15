@@ -44,4 +44,10 @@ public class Game extends BaseEntity {
         this.events = events;
         this.events.forEach(c -> c.setGame(this));
     }
+
+    public void addEvent(Event event) {
+        event.setGame(this);
+        this.events.add(event);
+        //this.events.forEach(c -> c.setGame(this));
+    }
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../service/user.service';
-import { Data, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { UserInfoResponse } from '../../service/dto/response/userinfo.response.dto';
 import { ValidatorsMessageComponent } from '../../validation/validators-message/validators-message.component';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -80,29 +80,6 @@ export class ProfileDetailsComponent implements OnInit {
     }
   }
 
-  // private createEditUserRequest(): EditProfileRequestDto {
-  //   const request: EditProfileRequestDto = {
-  //     name: null,
-  //     surname: null,
-  //     phone: null,
-  //     birthDate: null
-  //   };
-
-  //   if (this.userDetails?.name !== this.editProfileForm.value.name) {
-  //     request.name = this.editProfileForm.value.name!;
-  //   }
-  //   if (this.userDetails?.surname !== this.editProfileForm.value.surname) {
-  //     request.surname = this.editProfileForm.value.surname!;
-  //   }
-  //   if (this.userDetails?.birthDate !== this.editProfileForm.value.birthDate) {
-  //     request.birthDate = this.editProfileForm.value.birthDate!;
-  //   }
-  //   if (this.userDetails?.phone !== this.editProfileForm.value.phone) {
-  //     request.phone = this.editProfileForm.value.phone!;
-  //   }
-    
-  //   return request;
-  // }
   private createEditUserRequest(): EditProfileRequestDto {
     const defaultRequest: EditProfileRequestDto = {
       name: null,
@@ -111,13 +88,18 @@ export class ProfileDetailsComponent implements OnInit {
       birthDate: null,
     };
   
-    const fields: (keyof EditProfileRequestDto)[] = ['name', 'surname', 'phone', 'birthDate'];
-  
-    fields.forEach((field) => {
-      if (this.userDetails?.[field] !== this.editProfileForm.value[field]) {
-        (defaultRequest[field] as string | null | Data) = this.editProfileForm.value[field]!;
-      }
-    });
+    if (this.hasChanges.name) {
+      defaultRequest.name = this.editProfileForm.value.name!;
+    }
+    if (this.hasChanges.surname) {
+      defaultRequest.surname = this.editProfileForm.value.surname!;
+    }
+    if (this.hasChanges.phone) {
+      defaultRequest.phone = this.editProfileForm.value.phone!;
+    }
+    if (this.hasChanges.birthDate) {
+      defaultRequest.birthDate = this.editProfileForm.value.birthDate!;
+    }
   
     return defaultRequest;
   }

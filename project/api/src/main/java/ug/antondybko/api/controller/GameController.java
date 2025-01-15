@@ -13,11 +13,13 @@ import ug.antondybko.api.dto.request.ChangePasswordRequest;
 import ug.antondybko.api.dto.request.CreateGameRequest;
 import ug.antondybko.api.dto.request.UpdateGameRequest;
 import ug.antondybko.api.dto.request.UpdateUserInfoRequest;
+import ug.antondybko.api.dto.response.FullGameResponse;
 import ug.antondybko.api.dto.response.GameResponse;
 import ug.antondybko.api.dto.response.StandardizedResponse;
 import ug.antondybko.api.dto.response.UserInfoResponse;
 import ug.antondybko.api.entity.Game;
 import ug.antondybko.api.entity.User;
+import ug.antondybko.api.mapper.GameToFullResponseMapper;
 import ug.antondybko.api.mapper.GameToResponseMapper;
 import ug.antondybko.api.service.GameService;
 import ug.antondybko.api.service.UserService;
@@ -37,6 +39,7 @@ public class GameController {
 
     private final GameService gameService;
     private final GameToResponseMapper gameToResponseMapper;
+    private final GameToFullResponseMapper gameToFullResponseMapper;
 
     /**
      * Get all games.
@@ -54,15 +57,15 @@ public class GameController {
     }
 
     /**
-     * Get all games.
+     * Get game.
      */
     @Operation(summary = "Get game")
     @GetMapping("/{gameId}")
-    public ResponseEntity<StandardizedResponse<GameResponse>> getGames(
+    public ResponseEntity<StandardizedResponse<FullGameResponse>> getGames(
             @PathVariable Long gameId
     ) {
-        StandardizedResponse<GameResponse> response;
-        List<GameResponse> games = gameToResponseMapper.apply(
+        StandardizedResponse<FullGameResponse> response;
+        List<FullGameResponse> games = gameToFullResponseMapper.apply(
                 List.of(gameService.findById(gameId)));
         response = StandardizedResponse.ok(
                 games.get(0),
@@ -75,7 +78,7 @@ public class GameController {
      * Update game.
      */
     @Operation(summary = "Update game")
-    @PostMapping("/{gameId}")
+    @PutMapping("/{gameId}")
     public ResponseEntity<StandardizedResponse<Long>> updateGame(
             @RequestBody @Valid UpdateGameRequest request,
             @PathVariable Long gameId

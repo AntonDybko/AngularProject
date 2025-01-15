@@ -5,6 +5,6 @@ export interface Game {
     readonly title: string;
     readonly author: string;
     readonly price: number;
-    readonly publishingDate: Date;
+    readonly publishingDate: string;
     readonly events: Event[];
 }
