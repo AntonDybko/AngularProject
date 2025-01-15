@@ -5,18 +5,19 @@ import { AuthService } from "./auth.service";
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(private authService: AuthService){}
+  public constructor(private authService: AuthService){}
 
-  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> 
+  public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> 
   {
     if (this.shouldSkipAuthHeader(request)) {
       return next.handle(request);
     }
 
-    let token = this.authService.getAccessToken();
+    const token = this.authService.getAccessToken();
     if (token) {
-      this.authService.refreshAccessToken()
+      this.authService.refreshAccessToken();
       const authReq = this.addTokenHeader(request, token);
+      
       return next.handle(authReq).pipe(
         map((res) => {
           return res;
@@ -25,31 +26,25 @@ export class AuthInterceptor implements HttpInterceptor {
           if ((error.status === 401)) {
             return this.handleError(request, next);
           }
+          
           return throwError(() => error);
         })
       );
-    } else {
-      return next.handle(request);
-    }
+    } 
+    
+    return next.handle(request);
+    
   }
 
-  private handleError(request: HttpRequest<any>, next: HttpHandler) {
+  private handleError(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return this.authService.refreshAccessToken().pipe(
       switchMap((response: any) => {
         return next.handle(this.addTokenHeader(request, response.accessToken));
-      }),
-      // catchError((err) => {
-      //   console.log(err)
-      //   if(err.status === 401) {
-      //     console.log("help me boss")
-      //     this.authService.signOut();
-      //   }
-      //   return throwError(() => err);
-      // })
+      })
     );
   }
 
-  private addTokenHeader(request: HttpRequest<any>, token: string) {
+  private addTokenHeader(request: HttpRequest<unknown>, token: string): HttpRequest<unknown> {
     return request.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`
@@ -57,7 +52,7 @@ export class AuthInterceptor implements HttpInterceptor {
     });
   }
 
-  private shouldSkipAuthHeader(request: HttpRequest<any>): boolean {
+  private shouldSkipAuthHeader(request: HttpRequest<unknown>): boolean {
     if (request.url.includes('/refresh')) {
       return true;
     }
@@ -67,6 +62,7 @@ export class AuthInterceptor implements HttpInterceptor {
     if (request.url.includes('/signup')) {
       return true;
     }
+    
     return false;
   }
 }

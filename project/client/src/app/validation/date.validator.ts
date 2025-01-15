@@ -6,11 +6,11 @@ export function dateValidator(): ValidatorFn {
       return null;
     }
     if (!control.value) {
-        return { required: true };
-      }
+      return { required: true };
+    }
 
-    const today = new Date();
-    const date = new Date(control.value);
+    const today = new Date().setHours(0, 0, 0, 0);
+    const date = new Date(control.value).setHours(0, 0, 0, 0);
 
     if (date >= today) {
       return { invalidDate: true };

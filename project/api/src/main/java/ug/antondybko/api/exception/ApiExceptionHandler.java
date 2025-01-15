@@ -2,6 +2,7 @@ package ug.antondybko.api.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -148,6 +149,7 @@ public class ApiExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler({
             UsernameNotFoundException.class,
+            EntityNotFoundException.class
     })
     protected StandardizedResponse<?> handleNotFoundException(
             RuntimeException ex, HandlerMethod handlerMethod) {
@@ -169,6 +171,8 @@ public class ApiExceptionHandler {
             TokenExpiredException.class,
             MaxUploadSizeExceededException.class,
             HttpMessageNotReadableException.class,
+            DataIntegrityViolationException.class,
+            UnrelatedEventException.class
     })
     protected StandardizedResponse<?> handleBadRequestException(
             RuntimeException ex, HandlerMethod handlerMethod) {

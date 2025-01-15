@@ -1,6 +1,6 @@
 import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { AuthService } from '../../service/auth.service';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -11,27 +11,26 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class NavbarComponent implements OnInit, OnChanges {
   protected currentUser: { email: string; } | null = null;
-  constructor(
+  public constructor(
     private authService: AuthService,
-    private router: Router
   ) {}
 
-  ngOnInit(): void {
-    this.authService.currentUser.subscribe(user =>{
+  public ngOnInit(): void {
+    this.authService.currentUser.subscribe((user) =>{
       this.currentUser = user;
     });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
+  public ngOnChanges(_: SimpleChanges): void {
     this.currentUser = this.authService.getCurrentUser();
   }
   
 
-  isSignedIn(): boolean {
+  protected isSignedIn(): boolean {
     return this.authService.isSignedIn();
   }
 
-  signOut(): void {
+  protected signOut(): void {
     this.authService.signOut();
   }
 }

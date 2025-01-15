@@ -10,7 +10,7 @@ describe('ValidatorsMessagegComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ValidatorsMessageComponent]
     })
-    .compileComponents();
+      .compileComponents();
     
     fixture = TestBed.createComponent(ValidatorsMessageComponent);
     component = fixture.componentInstance;

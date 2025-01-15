@@ -11,5 +11,4 @@ import { NavbarComponent } from './core/navbar/navbar.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'client';
 }

@@ -1,0 +1,68 @@
+<div class="form-container">
+    <form [formGroup]="gameForm"(ngSubmit)="onSumbit()" class="form">
+      <h2>{{ id ? 'Edit' : 'Create'}} game</h2>
+      <div class="form-group">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input class="form-control" id="title" formControlName="title" type="text"/>
+          <app-validators-message [control]="gameForm.get('title')!"/>
+        </div>
+      
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input class="form-control" id="author" formControlName="author" type="text"/>
+          <app-validators-message [control]="gameForm.get('author')!"/>
+        </div>
+      
+        <div class="form-group">
+          <label for="price">Price</label>
+          <input class="form-control" id="price" formControlName="price" type="number"/>
+          <app-validators-message [control]="gameForm.get('price')!"/>
+        </div>
+
+        <div class="form-group">
+            <label for="publishingDate">Publishing date</label>
+            <input class="form-control" id="publishingDate" formControlName="publishingDate" type="date"/>
+            <app-validators-message [control]="gameForm.get('publishingDate')!"/>
+        </div>
+      </div>
+      <h3>Adres</h3>
+      <div formArrayName="events">
+          @for (event of events.controls; track $index) {
+              <div [formGroupName]="$index" class="form-group">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input class="form-control" id="name" formControlName="name" type="text"/>
+                  <app-validators-message [control]="event.get('name')!"/>
+                </div>
+                <div class="form-group">
+                  <label for="dateFrom">Starting date</label>
+                  <input class="form-control" id="dateFrom" formControlName="dateFrom" type="date"/>
+                  <app-validators-message [control]="event.get('dateFrom')!"/>
+                </div>
+                <div class="form-group">
+                  <label for="dateTo">Ending date</label>
+                  <input class="form-control" id="dateTo" formControlName="dateTo" type="date"/>
+                  <app-validators-message [control]="event.get('dateTo')!"/>
+                </div>
+                <p class="small-link">
+                    <button type="button" class="link-button" (click)="removeEvent($index)">Remove</button>
+                </p>
+              </div>
+          }
+          <p class="small-link">
+            <button type="button" class="link-button" (click)="addEvent()">Add event</button>
+          </p>
+      </div>
+    
+      <div class="button-set">
+        <p class="small-link">
+            <button class="submit-btn" type="submit" [disabled]="gameForm.invalid">{{ id ? 'Edit' : 'Create'}} game</button>
+        </p>
+        <p class="small-link">
+            <button class="submit-btn" type="button" (click)="clearForm()">Clear</button>
+        </p>
+      </div>
+    </form>
+</div>
+  
