@@ -1,6 +1,7 @@
 import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { AuthService } from '../../service/auth.service';
 import { RouterModule } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
@@ -11,9 +12,15 @@ import { RouterModule } from '@angular/router';
 })
 export class NavbarComponent implements OnInit, OnChanges {
   protected currentUser: { email: string; } | null = null;
+
   public constructor(
     private authService: AuthService,
+    private location: Location
   ) {}
+
+  protected goBack(): void {
+    this.location.back();
+  }
 
   public ngOnInit(): void {
     this.authService.currentUser.subscribe((user) =>{

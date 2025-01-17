@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { GameResponse } from '../../service/dto/response/game.response.dto';
 import { GameService } from '../../service/game.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  imports: [ RouterModule ],
+  templateUrl: './game-list.component.html',
+  styleUrl: './game-list.component.scss'
 })
-export class HomeComponent implements OnInit {
+export class GameListComponent implements OnInit {
   protected gamesList: GameResponse[] = [];
 
   public constructor(

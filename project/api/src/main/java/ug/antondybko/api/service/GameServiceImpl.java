@@ -64,7 +64,7 @@ public class GameServiceImpl implements GameService {
 
         if (request.getEvents() != null) {
             List<Event> events = request.getEvents().stream().map(eventRequest -> {
-                Event event = new Event();
+                Event event;
                 if (eventRequest.getId() == null) {
                     event = Event.builder()
                             .name(eventRequest.getName())
@@ -95,7 +95,24 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public List<Game> getGames() {
+    public void deleteEvent(Long eventId) {
+        Event event = this.findEventById(eventId);
+        eventRepository.delete(event);
+    }
+
+    @Override
+    public void deleteGame(Long gameId) {
+        Game game = this.findById(gameId);
+        gameRepository.delete(game);
+    }
+
+    @Override
+    public List<Event> findEventsByGameId(Long gameId) {
+        return this.findById(gameId).getEvents();
+    }
+
+    @Override
+    public List<Game> findAll() {
         return gameRepository.findAll();
     }
 
@@ -105,19 +122,12 @@ public class GameServiceImpl implements GameService {
                 .orElseThrow(() -> new EntityNotFoundException(Game.class, id));
     }
 
-    //@Override
-    public Event findEventById(Long id) {
+    private Event findEventById(Long id) {
         return eventRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Event.class, id));
     }
 
-    public Event findEventById(Game game, Long id) {
+    private Event findEventById(Game game, Long id) {
         return game.getEvents().stream().filter(x -> Objects.equals(x.getId(), id)).toList().get(0);
-    }
-
-    private void updateFieldIfNotNull(Consumer<String> setter, String value) {
-        if (value != null) {
-            setter.accept(value);
-        }
     }
 }

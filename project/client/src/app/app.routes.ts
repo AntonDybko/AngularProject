@@ -19,7 +19,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./games/home/home.component').then((m) => m.HomeComponent),
+      import('./games/game-list/game-list.component').then((m) => m.GameListComponent),
     canActivate: [authGuard]
   },
   {

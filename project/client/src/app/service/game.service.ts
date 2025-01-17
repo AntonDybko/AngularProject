@@ -55,7 +55,7 @@ export class GameService {
     return this.httpClient.post<StandardizedResponse<number>>(`${this.apiUrl}`, request)
       .pipe(
         map((response) => {
-          console.log("hlelo");
+          this.toastr.success(response.message, `Status ${response.status}`, { timeOut: 2000} );
           
           return response.data;
         }),
@@ -75,6 +75,7 @@ export class GameService {
     return this.httpClient.put<StandardizedResponse<number>>(`${this.apiUrl}/${id}`, request)
       .pipe(
         map((response) => {
+          this.toastr.success(response.message, `Status ${response.status}`, { timeOut: 2000} );
           
           return response.data;
         }),
@@ -86,5 +87,52 @@ export class GameService {
           return of(null);
         })
       );
+  }
+
+  public deleteGameEvent(eventId: string): Observable<boolean | null> {
+    return this.httpClient.delete<void>(`${this.apiUrl}/events/${eventId}`)
+      .pipe(
+        map(() => {
+          this.toastr.success('Event deleted successfully.', 'Status 204', { timeOut: 2000 });
+
+          return null;
+        }),
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
+            
+          return of(false);
+        })
+      );
+  }
+
+  public deleteGame(gameId: string): Observable<boolean | null> {
+    return this.httpClient.delete<void>(`${this.apiUrl}/${gameId}`)
+      .pipe(
+        map(() => {
+          this.toastr.success('Game deleted successfully.', 'Status 204', { timeOut: 2000 });
+
+          return null;
+        }),
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
+            
+          return of(false);
+        })
+      );
+  }
+
+  public getEmptyGame(): Game {
+    return {
+      id: '',
+      title: '',
+      author: '',
+      price: 0,
+      publishingDate: '1999-01-01',
+      events: []
+    };
   }
 }

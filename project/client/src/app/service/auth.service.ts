@@ -8,7 +8,6 @@ import { SignUpRequestDto } from "./dto/request/signup.request.dto";
 import { CurrentUser } from "../module/current.user.module";
 import { Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
-import { StandardErrorResponse } from "./dto/response/error.response.dto";
 
 
 @Injectable({
@@ -62,10 +61,10 @@ export class AuthService {
         
         return response.data;
       }),
-      catchError((error: StandardErrorResponse) => {
-        //if(error.error) {
-        this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-        //}
+      catchError((error) => {
+        if(error.error) {
+          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+        }
         
         return of(null);
       })
@@ -80,10 +79,10 @@ export class AuthService {
           
           return response.data;
         }),
-        catchError((error: StandardErrorResponse) => {
-          //if(error.error) {
-          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-          //}
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
           
           return of(null);
         })
@@ -115,11 +114,11 @@ export class AuthService {
         
         return response.data;
       }),
-      catchError((error: StandardErrorResponse) => {
-        //if(error.error) {
-        this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-        this.signOut();
-        //}
+      catchError((error) => {
+        if(error.error) {
+          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          this.signOut();
+        }
         
         return of(null);
       })
@@ -131,9 +130,34 @@ export class AuthService {
   }
 
   public signOut(): void {
+    this.logout().subscribe({
+      next: (response) => {
+        if(response){
+          this.clearStorage();
+        }
+      }
+    });
+  }
+
+  public clearStorage(): void {
     this.updateCurrentUser(null);
     localStorage.removeItem(this.accessTokenKey);
     localStorage.removeItem(this.refreshTokenKey);
-    this.router.navigate(["/signin"]);
+    this.router.navigate(['/signin']);
+  }
+  
+  private logout(): Observable<boolean> {
+    return this.httpClient.post<void>(`${this.apiUrl}/logout`, {}).pipe(
+      map(()=>{
+        return true;
+      }),
+      catchError((error) => {
+        if(error.error) {
+          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+        }
+
+        return of(false);
+      })
+    );
   }
 }  

@@ -11,7 +11,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Mapper that converts a list of hospital services to a list of HospitalServiceResponses.
+ * Mapper that converts a list of games services to a list of full game responses.
  */
 @Component
 public class GameToFullResponseMapper implements Function<List<Game>,

@@ -27,7 +27,7 @@
         </div>
       </div>
       <h2>Events</h2>
-      <div formArrayName="events">
+      <div formArrayName="events" class="events-container">
           @for (event of events.controls; track $index) {
               <div [formGroupName]="$index" class="form-group">
                 <div class="form-group">
@@ -46,7 +46,7 @@
                   <app-validators-message [control]="event.get('dateTo')!"/>
                 </div>
                 <p class="small-link">
-                    <button type="button" class="link-button" (click)="removeEvent($index)">Remove</button>
+                    <button type="button" class="link-button" (click)="openDeleteModal($index)">Remove</button>
                 </p>
               </div>
               <hr>
@@ -67,4 +67,11 @@
       </div>
     </form>
 </div>
+@if(isModalVisible){
+  <app-delete-confirmation
+      [confirmationMessage]="modalMessage"
+      (modalClosed)="closeModal()"
+      (confirmed)="removeEvent()">
+  </app-delete-confirmation>
+}
   

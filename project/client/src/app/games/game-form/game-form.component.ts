@@ -10,16 +10,21 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ValidatorsMessageComponent } from '../../validation/validators-message/validators-message.component';
 import { UpdateGameRequest } from '../../service/dto/request/game/update.game.request.dto';
 import { UpdateEventRequest } from '../../service/dto/request/game/update.event.request.dto';
+import { catchError, map, of } from 'rxjs';
+import { DeleteConfirmationComponent } from '../../modal/delete-confirmation/delete-confirmation.component';
 
 @Component({
   selector: 'app-game-form',
   standalone: true,
-  imports: [ ReactiveFormsModule, ValidatorsMessageComponent, RouterModule ],
+  imports: [ ReactiveFormsModule, ValidatorsMessageComponent, RouterModule, DeleteConfirmationComponent ],
   templateUrl: './game-form.component.html',
   styleUrl: './game-form.component.scss'
 })
 export class GameFormComponent implements OnInit {
   protected id?: string;
+  protected currentEventIndex: number = 0;
+  protected modalMessage = "Are you sure that you want to delete this event?";
+  protected isModalVisible: boolean = false;
   public editMode: boolean = false;
   protected game!: Game;
   protected gameForm!: FormGroup<{
@@ -58,14 +63,20 @@ export class GameFormComponent implements OnInit {
 
   private getGame(): void{
     if (this.id) {
-      this.gameService.getGame(this.id).subscribe((data) =>{
-        console.log(data);
-        if(data) {
-          this.game = data;
-          this.populateForm(this.game);
-          //this.subscribeToGameFormChanges();
-        }
-        if(this.game.id === ""){
+      this.gameService.getGame(this.id).pipe(
+        map((data) => {
+          if (data) {
+            this.game = data;
+            this.populateForm(this.game);
+          }
+
+          return this.game;
+        }),
+        catchError(() => {
+          return of(null);
+        })
+      ).subscribe((game) => {
+        if (game && game.id === "") {
           this.router.navigate(['/not-found']);
         }
       });
@@ -109,8 +120,20 @@ export class GameFormComponent implements OnInit {
     }
   }
 
-  protected removeEvent(index: number): void {
-    this.events.removeAt(index);
+  protected removeEvent(): void {
+    const eventGroup = this.events.at(this.currentEventIndex) as FormGroup;
+    const idControl = eventGroup.get('id');
+    const eventId = idControl?.value as string;
+
+    if (eventId) {
+      this.gameService.deleteGameEvent(eventId).subscribe((response) => {
+        if(response != false){
+          this.events.removeAt(this.currentEventIndex);
+        }
+      });
+    } else {
+      this.events.removeAt(this.currentEventIndex);
+    }
   }
 
   protected onSumbit(): void{
@@ -199,14 +222,7 @@ export class GameFormComponent implements OnInit {
   }
 
   private clearGame(): void{
-    this.game = {
-      id: '',
-      title: '',
-      author: '',
-      price: 0,
-      publishingDate: '1999-01-01',
-      events: []
-    };
+    this.game = this.gameService.getEmptyGame();
   }
 
   private createUpdateGameRequest(events: UpdateEventRequest[]): UpdateGameRequest {
@@ -219,6 +235,16 @@ export class GameFormComponent implements OnInit {
       publishingDate: value.publishingDate!,
       events: events
     };
+  }
+
+  protected openDeleteModal(index: number): void {
+    this.currentEventIndex = index;
+    this.isModalVisible = true;
+  }
+
+  protected closeModal(): void {
+    this.currentEventIndex = 0;
+    this.isModalVisible = false;
   }
 
   // private createEditGameRequest(): UpdateGameRequest {

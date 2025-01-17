@@ -1,10 +1,9 @@
 package ug.antondybko.api.service;
 
-import jakarta.transaction.Transactional;
 import ug.antondybko.api.dto.request.CreateGameRequest;
 import ug.antondybko.api.dto.request.UpdateGameRequest;
+import ug.antondybko.api.entity.Event;
 import ug.antondybko.api.entity.Game;
-import ug.antondybko.api.exception.EntityNotFoundException;
 
 import java.util.List;
 
@@ -27,7 +26,7 @@ public interface GameService {
      *
      * @return List of all games
      */
-    List<Game> getGames();
+    List<Game> findAll();
 
     /**
      * Retrieves a game by its unique ID.
@@ -45,4 +44,26 @@ public interface GameService {
      * @return The game based on unique ID
      */
     Game updateGame(UpdateGameRequest request, Long id);
+
+    /**
+     * Delete event by its unique ID.
+     *
+     * @param eventId The unique ID to process
+     */
+    void deleteEvent(Long eventId);
+
+    /**
+     * Delete game by its unique ID.
+     *
+     * @param gameId The unique ID to process
+     */
+    void deleteGame(Long gameId);
+
+    /**
+     * Retrieves game's events by its unique ID.
+     *
+     * @param gameId The unique ID to process
+     * @return The list of events based on unique game ID
+     */
+    List<Event> findEventsByGameId(Long gameId);
 }

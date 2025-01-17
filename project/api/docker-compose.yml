@@ -25,8 +25,8 @@ services:
       SPRING_PROFILES_ACTIVE: dev  # Default profile; change to prod as needed
     ports:
       - "8080:8080"
-    links:
-      - logstash
+#    links:
+#      - logstash
 
 #  elasticsearch:
 #    image: elasticsearch:7.17.23
@@ -38,15 +38,15 @@ services:
 #    environment:
 #      - "ES_JAVA_OPTS=-Xmx256m -Xms256m"
 
-  logstash:
-    image: logstash:7.17.23
-    command: -f /etc/logstash/conf.d/
-    volumes:
-      - ./config/logstash/:/etc/logstash/conf.d/
-    ports:
-      - "9999:9999"
-    environment:
-      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+#  logstash:
+#    image: logstash:7.17.23
+#    command: -f /etc/logstash/conf.d/
+#    volumes:
+#      - ./config/logstash/:/etc/logstash/conf.d/
+#    ports:
+#      - "9999:9999"
+#    environment:
+#      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
 #    depends_on:
 #      - elasticsearch
 

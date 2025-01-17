@@ -1,0 +1,65 @@
+<div class="form-container">
+    <div class="form">
+      <h2>Game</h2>
+      <div class="form-group">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <div class="form-control" id="title">{{game?.title}}</div>
+        </div>
+      
+        <div class="form-group">
+          <label for="author">Author</label>
+          <div class="form-control" id="author">{{game?.author}}</div>
+        </div>
+      
+        <div class="form-group">
+          <label for="price">Price</label>
+          <div class="form-control" id="price">{{game?.price}}</div>
+        </div>
+
+        <div class="form-group">
+            <label for="publishingDate">Publishing date</label>
+            <div class="form-control" id="publishingDate">{{game?.publishingDate}}</div>
+        </div>
+      </div>
+      <h2>Events</h2>
+      <div class="events-container">
+          @for (event of game?.events; track $index) {
+              <div class="form-group">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <div class="form-control" id="name">{{event.name}}</div>
+                </div>
+                <div class="form-group">
+                  <label for="dateFrom">Starting date</label>
+                  <div class="form-control" id="dateFrom">{{event.dateFrom}}</div>
+                </div>
+                <div class="form-group">
+                  <label for="dateTo">Ending date</label>
+                  <div class="form-control" id="dateTo">{{event.dateTo}}</div>
+                </div>
+              </div>
+              <hr>
+          }
+      </div>
+    
+      <div class="button-set">
+        <p class="small-link">
+            <a [routerLink]="['/games', id, 'update']">Edit</a>
+        </p>
+        <p class="small-link">
+            <button type="button" class="link-button" (click)="openDeleteModal()">Remove</button>
+          </p>
+        <!-- <p class="small-link">
+            <button type="button" class="link-button" (click)="removeGame()">Remove</button>
+        </p> -->
+      </div>
+    </div>
+</div>
+@if(isModalVisible){
+  <app-delete-confirmation
+      [confirmationMessage]="modalMessage"
+      (modalClosed)="closeModal()"
+      (confirmed)="removeGame()">
+  </app-delete-confirmation>
+}
