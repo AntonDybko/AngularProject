@@ -1,12 +1,35 @@
 @if(isSignedIn()) {
     <nav class="navbar">
+        <!-- Left side: Go Back Button -->
+        <ul class="left-links">
+            <li>
+                <button (click)="goBack()" class="btn link-btn">Go Back</button>
+            </li>
+        </ul>
+        
+        <!-- Right side: Other Links -->
         <ul class="right-links">
             <li>
-                <a class="profile-btn" routerLink="/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <a class="btn" routerLink="/games" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                    Games
+                </a>
+            </li>
+            <li>
+                <a class="btn" routerLink="/games/create" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                    Create game
+                </a>
+            </li>
+            <li>
+                <a class="btn" routerLink="/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
                     {{ currentUser?.email }}
                 </a>
             </li>
-          <li><a (click)="signOut()" class="logout-btn">Logout</a></li>
+            <li><button 
+                (click)="signOut()" 
+                class="logout-btn btn">
+                    Logout
+                </button>
+            </li>
         </ul>
     </nav>
 }

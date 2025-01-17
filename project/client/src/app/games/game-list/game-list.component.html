@@ -1,0 +1,21 @@
+<div class="form-container">
+    <div class="form">
+        <h2>Games</h2>
+    @for (game of gamesList; track game.id) {
+        <hr>
+        <div class="item">
+            <span>
+                <p class="small-link left-link">
+                    <a [routerLink]="['/games', game.id]">
+                        <h3>Title: {{ game.title }}</h3>
+                    </a>
+                </p>
+                <div>Price: {{ game.price }}$</div>
+                <div>Author: {{ game.author }}</div>
+                <div>Publishing date: {{ game.publishingDate }}</div>
+            </span>
+        </div>
+    }
+    <hr>
+    </div>
+</div>

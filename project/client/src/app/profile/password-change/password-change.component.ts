@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { passwordValidator } from '../../validation/password/password.validator';
@@ -15,20 +15,20 @@ import { ValidatorsMessageComponent } from '../../validation/validators-message/
   templateUrl: './password-change.component.html',
   styleUrl: './password-change.component.scss'
 })
-export class PasswordChangeComponent {
+export class PasswordChangeComponent implements OnInit {
   protected changePasswordForm!: FormGroup<{
       currentPassword: FormControl<string | null>;
       newPassword: FormControl<string | null>;
       repeatNewPassword: FormControl<string | null>;
-    }>
+    }>;
 
-  constructor(
+  public constructor(
     private fb: FormBuilder, 
     private userService: UserService, 
     private router: Router,
   ) {}
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.changePasswordForm = this.fb.group(
       {
         currentPassword: ['', [passwordValidator()]],
@@ -55,7 +55,7 @@ export class PasswordChangeComponent {
       const request: ChangePasswordRequestDto = {
         currentPassword: this.changePasswordForm.value.currentPassword!,
         newPassword: this.changePasswordForm.value.newPassword!
-      }
+      };
       this.userService.changePassword(request).subscribe({
         next: (success: boolean) => {
           if(success) {
@@ -70,7 +70,7 @@ export class PasswordChangeComponent {
     }
   }
 
-  protected cancel(){
+  protected cancel(): void {
     this.router.navigate(["/profile"]);
   }
 }

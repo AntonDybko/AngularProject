@@ -22,5 +22,8 @@
         @if (control.errors?.['invalidDate']){
             Date must be before today.
         }
+        @if (control.errors?.['invalidPrice']){
+            {{ control.errors?.['invalidPrice'] }}
+        }
     </div>
 }

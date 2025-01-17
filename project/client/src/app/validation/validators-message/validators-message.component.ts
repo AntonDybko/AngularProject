@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl } from '@angular/forms';
 
 @Component({
   selector: 'app-validators-message',
@@ -9,5 +9,5 @@ import { AbstractControl, FormControl } from '@angular/forms';
   styleUrl: './validators-message.component.scss'
 })
 export class ValidatorsMessageComponent {
-  @Input({ required: true}) control!: AbstractControl;
+  @Input({ required: true}) public control!: AbstractControl;
 }

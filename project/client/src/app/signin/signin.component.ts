@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../service/auth.service';
 import { SignInRequestDto } from '../service/dto/request/signin.request.dto';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { passwordValidator } from '../validation/password/password.validator';
 import { emailValidator } from '../validation/email.validator';
-import { StandardErrorResponse } from '../service/dto/response/error.response.dto';
 
 @Component({
   selector: 'app-signin',
@@ -19,19 +17,18 @@ export class SignInComponent implements OnInit {
   protected signInForm!: FormGroup<{
     email: FormControl<string | null>;
     password: FormControl<string | null>;
-  }>
-  constructor(
+  }>;
+  public constructor(
     private formBuilder: FormBuilder, 
     private authService: AuthService, 
     private router: Router,
-    private toastr: ToastrService
   ) {}
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.signInForm = this.formBuilder.group({
       email: ["", [emailValidator()]],
       password: ["", [passwordValidator()]],
-    })
+    });
   }
 
   protected signIn(): void {

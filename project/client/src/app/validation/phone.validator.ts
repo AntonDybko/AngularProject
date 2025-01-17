@@ -5,7 +5,7 @@ export function phoneValidator(): ValidatorFn {
     const phonePattern = /^[0-9]{11}$/;
 
     if (!control.value) {
-        return { required: true };
+      return { required: true };
     }
 
     if (!control.value || !phonePattern.test(control.value)) {

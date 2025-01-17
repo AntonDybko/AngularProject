@@ -10,7 +10,7 @@ describe('PasswordChangeComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PasswordChangeComponent]
     })
-    .compileComponents();
+      .compileComponents();
     
     fixture = TestBed.createComponent(PasswordChangeComponent);
     component = fixture.componentInstance;

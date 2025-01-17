@@ -15,7 +15,6 @@ import ug.antondybko.api.dto.response.StandardizedResponse;
 import ug.antondybko.api.dto.response.UserInfoResponse;
 import ug.antondybko.api.entity.User;
 import ug.antondybko.api.service.UserService;
-import ug.antondybko.api.service.auth.AuthenticationService;
 import ug.antondybko.api.service.password.PasswordService;
 
 /**
@@ -28,54 +27,54 @@ import ug.antondybko.api.service.password.PasswordService;
 @RequestMapping("/api/user/profile")
 public class UserProfileController {
 
-  private final UserService userService;
-  private final PasswordService passwordService;
+    private final UserService userService;
+    private final PasswordService passwordService;
 
-  /**
-   * Provides user's info.
-   */
-  @Operation(summary = "Get user info")
-  @GetMapping("/info")
-  public ResponseEntity<StandardizedResponse<UserInfoResponse>> getUserInfo(
-      @AuthenticationPrincipal User authenticatedUser) {
-    StandardizedResponse<UserInfoResponse> response;
-    UserInfoResponse userInfo = userService.getUserInfo(authenticatedUser);
-    response = StandardizedResponse.ok(
-        userInfo,
-        HttpStatus.OK.value(),
-        "User info has been provided");
-    return ResponseEntity.status(response.getStatus()).body(response);
-  }
+    /**
+     * Provides user's info.
+     */
+    @Operation(summary = "Get user info")
+    @GetMapping("/info")
+    public ResponseEntity<StandardizedResponse<UserInfoResponse>> getUserInfo(
+            @AuthenticationPrincipal User authenticatedUser) {
+        StandardizedResponse<UserInfoResponse> response;
+        UserInfoResponse userInfo = userService.getUserInfo(authenticatedUser);
+        response = StandardizedResponse.ok(
+                userInfo,
+                HttpStatus.OK.value(),
+                "User info has been provided");
+        return ResponseEntity.status(response.getStatus()).body(response);
+    }
 
-  /**
-   * Update user personal info.
-   */
-  @Operation(summary = "Update user personal info")
-  @PutMapping("/info")
-  public ResponseEntity<StandardizedResponse<UserInfoResponse>> updateUserPersonalInfo(
-      @AuthenticationPrincipal User authenticatedUser,
-      @RequestBody @Valid UpdateUserInfoRequest request) {
-    StandardizedResponse<UserInfoResponse> response;
-    UserInfoResponse personalInfo = userService.updateUserInfo(authenticatedUser, request);
-    response = StandardizedResponse.ok(
-        personalInfo,
-        HttpStatus.OK.value(),
-        "User info has been updated");
-    return ResponseEntity.status(response.getStatus()).body(response);
-  }
+    /**
+     * Update user personal info.
+     */
+    @Operation(summary = "Update user personal info")
+    @PutMapping("/info")
+    public ResponseEntity<StandardizedResponse<UserInfoResponse>> updateUserPersonalInfo(
+            @AuthenticationPrincipal User authenticatedUser,
+            @RequestBody @Valid UpdateUserInfoRequest request) {
+        StandardizedResponse<UserInfoResponse> response;
+        UserInfoResponse personalInfo = userService.updateUserInfo(authenticatedUser, request);
+        response = StandardizedResponse.ok(
+                personalInfo,
+                HttpStatus.OK.value(),
+                "User info has been updated");
+        return ResponseEntity.status(response.getStatus()).body(response);
+    }
 
-  @Operation(summary = "Change password")
-  @PutMapping("/password")
-  public ResponseEntity<StandardizedResponse<String>> changePassword(
-          @AuthenticationPrincipal User authenticatedUser,
-          @RequestBody @Valid ChangePasswordRequest changePasswordRequest) {
+    @Operation(summary = "Change password")
+    @PutMapping("/password")
+    public ResponseEntity<StandardizedResponse<String>> changePassword(
+            @AuthenticationPrincipal User authenticatedUser,
+            @RequestBody @Valid ChangePasswordRequest changePasswordRequest) {
 
-    passwordService.changePassword(authenticatedUser, changePasswordRequest);
-    StandardizedResponse<String> response = StandardizedResponse.ok(
-            null,
-            HttpStatus.OK.value(),
-            "Your password is changed");
+        passwordService.changePassword(authenticatedUser, changePasswordRequest);
+        StandardizedResponse<String> response = StandardizedResponse.ok(
+                null,
+                HttpStatus.OK.value(),
+                "Your password is changed");
 
-    return ResponseEntity.status(response.getStatus()).body(response);
-  }
+        return ResponseEntity.status(response.getStatus()).body(response);
+    }
 }

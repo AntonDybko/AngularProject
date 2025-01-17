@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { RedirectIfAuthenticatedGuard } from './redirect-if-authenticated.guard';
+import { redirectIfAuthenticatedGuard } from './redirect-if-authenticated.guard';
 
 describe('redirectIfAuthenticatedGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => RedirectIfAuthenticatedGuard(...guardParameters));
+    TestBed.runInInjectionContext(() => redirectIfAuthenticatedGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

@@ -40,15 +40,17 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
 .form-container {
     display: flex;  
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     height: 100vh;    
     padding: 20px;  
     box-sizing: border-box;
+    overflow-y: auto;
 }
 
 .form h2 {
@@ -74,4 +76,10 @@ button.submit-btn:disabled {
 
 button.submit-btn:hover {
     background-color: #5e4bdb;
+}
+
+.events-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-bottom: 20px;
 }
