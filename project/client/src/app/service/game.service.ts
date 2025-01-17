@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { Injectable } from "@angular/core";
+import { Injectable, OnInit } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
 import { GameResponse } from "./dto/response/game.response.dto";
 import { catchError, map, Observable, of } from "rxjs";
@@ -7,22 +7,54 @@ import { StandardizedResponse } from "./dto/response/standard.response";
 import { CreateGameRequest } from "./dto/request/game/create.game.request.dto";
 import { Game } from "../module/game.module";
 import { UpdateGameRequest } from "./dto/request/game/update.game.request.dto";
+import { FilterRequestDto } from "./dto/request/game/filter.request.dto";
+import { SortRequestDto } from "./dto/request/game/sort.request.dto";
 
 @Injectable({
   providedIn: 'root',
 })
-export class GameService {
+export class GameService implements OnInit { //import :/
   private apiUrl = 'http://localhost:8080/api/games';
+  private games!: GameResponse[];
 
   public constructor(
         private httpClient: HttpClient,
         private toastr: ToastrService
   ) {}
 
-  public getGames(): Observable<GameResponse[] | null> {
+  public ngOnInit(): void {
+    this.fetchGames();
+  }
+
+  public filter(request: FilterRequestDto): GameResponse[] {
+    const filteredGames = this.games.filter( (game) => {
+      return game.title.includes(request.title!) &&
+        game.author == request.author &&
+        game.price > request.minPrice! &&
+        game.publishingDate > new Date(request.minPublishingDate!) && 
+        game.publishingDate < new Date(request.maxPublishingDate!)
+    });
+    return filteredGames;
+  }
+
+  public sort(request: SortRequestDto): GameResponse[] {
+    const filteredGames = this.games.sort( (game1, game2) => {
+      return game1.author > game2.author ? 1 : -1;
+      //https://stackoverflow.com/questions/6913512/how-to-sort-an-array-of-objects-by-multiple-fields
+    });
+    return filteredGames;
+  }
+
+  public getGames(): GameResponse[] {
+    return this.games
+  }
+
+  public fetchGames(): Observable<GameResponse[] | null> {
     return this.httpClient.get<StandardizedResponse<GameResponse[]>>(`${this.apiUrl}`)
       .pipe(
         map((response) => {
+          this.games = response.data;
+
           return response.data;
         }),
         catchError((error) => {
@@ -33,6 +65,7 @@ export class GameService {
           return of(null);
         })
       );
+      //check it
   }
 
   public getGame(id: string): Observable<Game | null> {

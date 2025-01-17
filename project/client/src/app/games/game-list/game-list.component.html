@@ -1,21 +1,76 @@
 <div class="form-container">
     <div class="form">
         <h2>Games</h2>
-    @for (game of gamesList; track game.id) {
-        <hr>
-        <div class="item">
-            <span>
-                <p class="small-link left-link">
-                    <a [routerLink]="['/games', game.id]">
-                        <h3>Title: {{ game.title }}</h3>
-                    </a>
-                </p>
-                <div>Price: {{ game.price }}$</div>
-                <div>Author: {{ game.author }}</div>
-                <div>Publishing date: {{ game.publishingDate }}</div>
-            </span>
+        <div class="big-box">
+            <div class="small-box">
+                <form [formGroup]="sortingForm">
+                    <div class="form-group">
+                        <label for="title">Only recent</label>
+                        <input class="form-control" id="title" formControlName="title" type="checkbox"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Only recent</label>
+                        <input class="form-control" id="author" formControlName="author" type="checkbox"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Only recent</label>
+                        <input class="form-control" id="price" formControlName="price" type="checkbox"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="publishingDate">Only recent</label>
+                        <input class="form-control" id="publishingDate" formControlName="publishingDate" type="checkbox"/>
+                    </div>
+                </form>
+            </div>
+            <div class="small-box">
+                <form [formGroup]="filterForm">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input class="form-control" id="title" formControlName="title" type="text"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="onlyRecent">Only recent</label>
+                        <input class="form-control" id="onlyRecent" formControlName="onlyRecent" type="checkbox"/>
+                    </div>
+                    <div class="form-group">
+                        <select formControlName="author">
+                            @for(author of authors.controls; track $index){
+                                <option>
+                                    {{ state.abbrev }}
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="minPrice">Only recent</label>
+                        <input class="form-control" id="minPrice" formControlName="minPrice" type="number"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="minPublishingDate">Publishing date</label>
+                        <input class="form-control" id="minPublishingDate" formControlName="minPublishingDate" type="date"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="maxPublishingDate">Publishing date</label>
+                        <input class="form-control" id="maxPublishingDate" formControlName="maxPublishingDate" type="date"/>
+                    </div>
+                </form>
+            </div>
         </div>
-    }
+        @for (game of gamesList; track game.id) {
+            <hr>
+            <div class="item">
+                <span>
+                    <p class="small-link left-link">
+                        <a [routerLink]="['/games', game.id]">
+                            <h3>Title: {{ game.title }}</h3>
+                        </a>
+                    </p>
+                    <div>Price: {{ game.price }}$</div>
+                    <div>Author: {{ game.author }}</div>
+                    <div>Publishing date: {{ game.publishingDate }}</div>
+                </span>
+            </div>
+        }
     <hr>
     </div>
 </div>
