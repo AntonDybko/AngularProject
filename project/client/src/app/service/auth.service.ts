@@ -8,6 +8,7 @@ import { SignUpRequestDto } from "./dto/request/signup.request.dto";
 import { CurrentUser } from "../module/current.user.module";
 import { Router } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
+import { environment } from "../../environmens/environment";
 
 
 @Injectable({
@@ -20,7 +21,7 @@ export class AuthService {
   private currentUserKey = 'current-user';
   private accessTokenKey = 'access-token';
   private refreshTokenKey = 'refresh-token';
-  private apiUrl = 'http://localhost:8080/auth';
+  private apiUrl = `${environment.apiUrl}/auth`;
 
   public constructor(
         private httpClient: HttpClient,
@@ -99,7 +100,7 @@ export class AuthService {
     const refreshToken = localStorage.getItem(this.refreshTokenKey);
 
     if (!refreshToken) {
-      this.signOut();
+      this.clearStorage();
       
       return of(null);
     }
@@ -117,7 +118,7 @@ export class AuthService {
       catchError((error) => {
         if(error.error) {
           this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-          this.signOut();
+          this.clearStorage();
         }
         
         return of(null);

@@ -1,7 +1,7 @@
 
 export interface SortRequestDto {
-    title: boolean | null;
-    author: boolean | null;
-    price: boolean | null;
-    publishingDate: boolean | null;
+    readonly title: boolean | null;
+    readonly author: boolean | null;
+    readonly price: boolean | null;
+    readonly publishingDate: boolean | null;
 }

@@ -1,6 +1,6 @@
 export interface EditProfileRequestDto {
-    name: string | null;
-    surname: string | null;
-    birthDate: Date | null;
-    phone: string | null;
+    readonly name: string | null;
+    readonly surname: string | null;
+    readonly birthDate: Date | null;
+    readonly phone: string | null;
 }

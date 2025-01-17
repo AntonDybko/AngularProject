@@ -68,10 +68,10 @@
     </form>
 </div>
 @if(isModalVisible){
-  <app-delete-confirmation
+  <app-confirmation
       [confirmationMessage]="modalMessage"
       (modalClosed)="closeModal()"
       (confirmed)="removeEvent()">
-  </app-delete-confirmation>
+  </app-confirmation>
 }
   

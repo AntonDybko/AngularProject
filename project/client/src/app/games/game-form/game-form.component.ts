@@ -3,20 +3,20 @@ import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Va
 import { Game } from '../../module/game.module';
 import { priceValidator } from '../../validation/price.validator';
 import { Event } from '../../module/event.module';
-import { EventRequest } from '../../service/dto/request/game/base/create.event.request.dto';
+import { EventRequestDto } from '../../service/dto/request/game/base/event.request.dto';
 import { GameService } from '../../service/game.service';
-import { CreateGameRequest } from '../../service/dto/request/game/create.game.request.dto';
+import { CreateGameRequestDto } from '../../service/dto/request/game/create.game.request.dto';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ValidatorsMessageComponent } from '../../validation/validators-message/validators-message.component';
-import { UpdateGameRequest } from '../../service/dto/request/game/update.game.request.dto';
-import { UpdateEventRequest } from '../../service/dto/request/game/update.event.request.dto';
+import { UpdateGameRequestDto } from '../../service/dto/request/game/update.game.request.dto';
+import { UpdateEventRequestDto } from '../../service/dto/request/game/update.event.request.dto';
 import { catchError, map, of } from 'rxjs';
-import { DeleteConfirmationComponent } from '../../modal/delete-confirmation/delete-confirmation.component';
+import { ConfirmationComponent } from '../../modal/confirmation/confirmation.component';
 
 @Component({
   selector: 'app-game-form',
   standalone: true,
-  imports: [ ReactiveFormsModule, ValidatorsMessageComponent, RouterModule, DeleteConfirmationComponent ],
+  imports: [ ReactiveFormsModule, ValidatorsMessageComponent, RouterModule, ConfirmationComponent ],
   templateUrl: './game-form.component.html',
   styleUrl: './game-form.component.scss'
 })
@@ -107,16 +107,9 @@ export class GameFormComponent implements OnInit {
     });
   }
 
-
-
   protected addNewEvent(event?: Event): void {
     if (this.verifyEvent(event)) {
       this.addEvent(event);
-  
-      // Subscribe to the new event's changes
-      // const newIndex = this.events.length - 1;
-      // const newEventGroup = this.events.at(newIndex);
-      //this.subscribeToEventChanges(newEventGroup, newIndex);
     }
   }
 
@@ -141,7 +134,7 @@ export class GameFormComponent implements OnInit {
       const formValue = this.gameForm.value;
 
       if(this.id) {
-        const events = formValue.events?.map((event: Partial<UpdateEventRequest>) => ({
+        const events = formValue.events?.map((event: Partial<UpdateEventRequestDto>) => ({
           id: event.id ?? null,
           name: event.name ?? null,
           dateFrom: event.dateFrom ?? null,
@@ -149,7 +142,7 @@ export class GameFormComponent implements OnInit {
         })) ?? [];
         this.editGame(events);
       } else {
-        const events = formValue.events?.map((event: Partial<EventRequest>) => ({
+        const events = formValue.events?.map((event: Partial<EventRequestDto>) => ({
           name: event.name ?? null,
           dateFrom: event.dateFrom ?? null,
           dateTo: event.dateTo ?? null,
@@ -159,7 +152,7 @@ export class GameFormComponent implements OnInit {
     }
   }
 
-  private createGame(events: EventRequest[]): void {
+  private createGame(events: EventRequestDto[]): void {
     this.gameService.createGame(this.createCreateGameRequest(events)).subscribe({
       next: () => {
         this.router.navigate(["/"]);
@@ -167,7 +160,7 @@ export class GameFormComponent implements OnInit {
     });
   }
 
-  private editGame(events: UpdateEventRequest[]): void {
+  private editGame(events: UpdateEventRequestDto[]): void {
     this.gameService.updateGame(this.createUpdateGameRequest(events), this.id!).subscribe({
       next: () => {
         this.router.navigate(["/"]);
@@ -185,7 +178,7 @@ export class GameFormComponent implements OnInit {
     this.events.push(eventsGroup);
   }
 
-  private createCreateGameRequest(events: EventRequest[]): CreateGameRequest {
+  private createCreateGameRequest(events: EventRequestDto[]): CreateGameRequestDto {
     const value = this.gameForm.value;
 
     return {
@@ -225,7 +218,7 @@ export class GameFormComponent implements OnInit {
     this.game = this.gameService.getEmptyGame();
   }
 
-  private createUpdateGameRequest(events: UpdateEventRequest[]): UpdateGameRequest {
+  private createUpdateGameRequest(events: UpdateEventRequestDto[]): UpdateGameRequestDto {
     const value = this.gameForm.value;
 
     return {
@@ -246,84 +239,4 @@ export class GameFormComponent implements OnInit {
     this.currentEventIndex = 0;
     this.isModalVisible = false;
   }
-
-  // private createEditGameRequest(): UpdateGameRequest {
-  //   const updatedEvents: UpdateEventRequest[] = this.gameForm.get('events')?.value
-  //     .map((event, index) => {
-  //     // Retrieve the original event from the `game` object
-  //       const originalEvent = this.game.events[index];
-
-  //       // Check if the event has changed
-  //       if (this.hasChanges.events[index]) {
-  //         // If the event has changed, include the `id` in the updated event
-  //         return {
-  //           ...event,
-  //           id: originalEvent!.id,  // Preserve the event ID
-  //         };
-  //       } 
-
-  //       return null;
-  //     })
-  //     .filter((event) => event !== null) as UpdateEventRequest[];
-
-  //   const defaultRequest: UpdateGameRequest = {
-  //     title: this.hasChanges.title ? this.gameForm.value.title! : null,
-  //     author: this.hasChanges.author ? this.gameForm.value.author! : null,
-  //     price: this.hasChanges.price ? this.gameForm.value.price! : null,
-  //     publishingDate: this.hasChanges.publishingDate ? this.gameForm.value.publishingDate! : null,
-  //     events: updatedEvents,
-  //   };
-
-  //   return defaultRequest;
-  // }
-
-  // private subscribeToGameFormChanges(): void {
-  //   // Track changes for game fields
-  //   this.gameForm.get('title')?.valueChanges.subscribe((value) => {
-  //     this.hasChanges.title = value !== this.game!.title;
-  //   });
-  //   this.gameForm.get('author')?.valueChanges.subscribe((value) => {
-  //     this.hasChanges.author = value !== this.game!.author;
-  //   });
-  //   this.gameForm.get('price')?.valueChanges.subscribe((value) => {
-  //     this.hasChanges.price = value !== this.game!.price;
-  //   });
-  //   this.gameForm.get('publishingDate')?.valueChanges.subscribe((value) => {
-  //     this.hasChanges.publishingDate = value !== this.game!.publishingDate;
-  //   });
-
-  //   if ((this.gameForm.get('events') as FormArray).length === 0) {
-  //     console.log("shit pants", (this.gameForm.get('events') as FormArray).length);
-  //     this.game.events.forEach((event) => {
-  //       this.addEvent(event);
-  //     });
-  //   }
-
-  //   // Track changes for each event
-  //   const eventsArray = this.gameForm.get('events') as FormArray;
-  //   eventsArray.controls.forEach((eventGroup, index) => {
-  //     this.subscribeToEventChanges(eventGroup, index);
-  //   });
-
-  // eventsArray.valueChanges.subscribe(() => {
-  //   eventsArray.controls.forEach((eventGroup, index) => {
-  //     // Only subscribe if not already subscribed
-  //     if (!this.hasChanges.events[index]) {
-  //       this.subscribeToEventChanges(eventGroup, index);
-  //     }
-  //   });
-  // });
-  //}
-
-  // private subscribeToEventChanges(eventGroup: AbstractControl, index: number): void {
-  //   eventGroup.valueChanges.subscribe((eventValue: EventRequest) => {
-  //     const originalEvent = this.game.events[index];
-  //     const eventChanged = !originalEvent ||
-  //       eventValue.name !== originalEvent.name || 
-  //       eventValue.dateFrom !== originalEvent.dateFrom ||
-  //       eventValue.dateTo !== originalEvent.dateTo;
-  
-  //     this.hasChanges.events[index] = eventChanged;
-  //   });
-  // }
 }

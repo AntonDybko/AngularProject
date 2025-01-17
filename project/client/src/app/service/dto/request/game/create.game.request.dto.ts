@@ -1,6 +1,9 @@
-import { EventRequest } from "./base/create.event.request.dto";
-import { GameRequest } from "./base/game.request.dto";
+import { EventRequestDto } from "./base/event.request.dto";
 
-export interface CreateGameRequest extends GameRequest{
-    readonly events: EventRequest[];
+export interface CreateGameRequestDto {
+    readonly title: string;
+    readonly author: string;
+    readonly price: number;
+    readonly publishingDate: string;
+    readonly events: EventRequestDto[];
 }

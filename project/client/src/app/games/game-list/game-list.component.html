@@ -4,54 +4,49 @@
         <div class="big-box">
             <div class="small-box">
                 <form [formGroup]="sortingForm">
-                    <div class="form-group">
-                        <label for="title">Only recent</label>
-                        <input class="form-control" id="title" formControlName="title" type="checkbox"/>
+                    <h2>Sort by</h2>
+                    <div>
+                        <label for="title">title</label>
+                        <input id="title" formControlName="title" type="checkbox"/>
                     </div>
                     <div class="form-group">
-                        <label for="author">Only recent</label>
-                        <input class="form-control" id="author" formControlName="author" type="checkbox"/>
+                        <label for="author">author</label>
+                        <input id="author" formControlName="author" type="checkbox"/>
                     </div>
                     <div class="form-group">
-                        <label for="price">Only recent</label>
-                        <input class="form-control" id="price" formControlName="price" type="checkbox"/>
+                        <label for="price">price</label>
+                        <input id="price" formControlName="price" type="checkbox"/>
                     </div>
                     <div class="form-group">
-                        <label for="publishingDate">Only recent</label>
-                        <input class="form-control" id="publishingDate" formControlName="publishingDate" type="checkbox"/>
+                        <label for="publishingDate">date</label>
+                        <input id="publishingDate" formControlName="publishingDate" type="checkbox"/>
                     </div>
                 </form>
             </div>
             <div class="small-box">
                 <form [formGroup]="filterForm">
+                    <h2>Search</h2>
                     <div class="form-group">
-                        <label for="title">Title</label>
+                        <label for="title">Search by title</label>
                         <input class="form-control" id="title" formControlName="title" type="text"/>
                     </div>
                     <div class="form-group">
                         <label for="onlyRecent">Only recent</label>
-                        <input class="form-control" id="onlyRecent" formControlName="onlyRecent" type="checkbox"/>
+                        <input id="onlyRecent" formControlName="onlyRecent" type="checkbox"/>
                     </div>
                     <div class="form-group">
-                        <select formControlName="author">
-                            @for(author of authors.controls; track $index){
+                        <select formControlName="author" class="form-control">
+                            <option value="">Select an author</option>
+                            @for(author of authorsList; track $index){
                                 <option>
-                                    {{ state.abbrev }}
+                                    {{ author }}
                                 </option>
                             }
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="minPrice">Only recent</label>
+                        <label for="minPrice">Minimum price</label>
                         <input class="form-control" id="minPrice" formControlName="minPrice" type="number"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="minPublishingDate">Publishing date</label>
-                        <input class="form-control" id="minPublishingDate" formControlName="minPublishingDate" type="date"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="maxPublishingDate">Publishing date</label>
-                        <input class="form-control" id="maxPublishingDate" formControlName="maxPublishingDate" type="date"/>
                     </div>
                 </form>
             </div>

@@ -1,21 +1,20 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators, FormArray } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GameResponse } from '../../service/dto/response/game.response.dto';
 import { GameService } from '../../service/game.service';
 import { RouterModule } from '@angular/router';
-import { FilterRequestDto } from '../../service/dto/request/game/filter.request.dto';
-import { SortRequestDto } from '../../service/dto/request/game/sort.request.dto';
+import { FilterAndSortRequestDto } from '../../service/dto/request/game/filter.sort.request.dto';
 
 @Component({
-  selector: 'app-home',
+  selector: 'app-game-list',
   standalone: true,
   imports: [ RouterModule, ReactiveFormsModule ],
   templateUrl: './game-list.component.html',
   styleUrl: './game-list.component.scss'
 })
 export class GameListComponent implements OnInit {
-  protected authorsList!:  string; //get from game-service
-  protected gamesList: GameResponse[] = [];
+  protected authorsList!:  string[] | null;
+  protected gamesList: GameResponse[] | null = [];
   protected sortingForm!: FormGroup<{
     title: FormControl<boolean | null>;
     author: FormControl<boolean | null>;
@@ -25,10 +24,8 @@ export class GameListComponent implements OnInit {
   protected filterForm!: FormGroup<{
     title: FormControl<string | null>;
     onlyRecent: FormControl<boolean | null>;
-    author: FormControl<string[] | null>;
+    author: FormControl<string | null>;
     minPrice: FormControl<number | null>;
-    minPublishingDate: FormControl<string | null>;
-    maxPublishingDate: FormControl<string | null>;
   }>;
 
   public constructor(
@@ -47,6 +44,7 @@ export class GameListComponent implements OnInit {
       next: (data) => {
         if (data !== null) {
           this.gamesList = data;
+          this.authorsList = this.gameService.getAuthors(this.gamesList);
         }
       }
     });
@@ -62,47 +60,37 @@ export class GameListComponent implements OnInit {
     this.filterForm = this.formBuilder.group({
       title: ["", [Validators.required]],
       onlyRecent: [false, [Validators.required]],
-      author: [this.authorsList, [Validators.required]],
+      author: ["", [Validators.required]],
       minPrice: [0, [Validators.required]],
-      minPublishingDate: [false, [Validators.required]],
-      maxPublishingDate: [false, [Validators.required]],
     });
   }
 
   private subscribeToForms(): void {
     this.filterForm.valueChanges.subscribe(() => {
-      this.gameService.filter(this.createFilterRequest());
-    })
+      this.gamesList = this.gameService.applyFilterAndSort(this.createFilterAndSortRequest());
+    });
     this.sortingForm.valueChanges.subscribe(() => {
-      this.gameService.sort(this.createSortingRequest());
-    })
+      this.gamesList = this.gameService.applyFilterAndSort(this.createFilterAndSortRequest());
+    });
   }
 
-  protected get authors(): FormArray {
-    return this.filterForm.get('authors') as FormArray;
-  }
-
-  private createFilterRequest(): FilterRequestDto { 
-    const value = this.filterForm.value;
+  private createFilterAndSortRequest(): FilterAndSortRequestDto { 
+    const filter = this.filterForm.value;
+    const sort = this.sortingForm.value;
 
     return {
-      title: value.title!,
-      onlyRecent: value.onlyRecent!,
-      author: value.author!,
-      minPrice: value.minPrice!,
-      minPublishingDate: value.minPublishingDate!,
-      maxPublishingDate: value.maxPublishingDate!,
-    };
-  }
-
-  private createSortingRequest(): SortRequestDto { 
-    const value = this.sortingForm.value;
-
-    return {
-      title: value.title!,
-      author: value.author!,
-      price: value.price!,
-      publishingDate: value.minPublishingDate!,
+      filterRequest: {
+        title: filter.title!,
+        onlyRecent: filter.onlyRecent!,
+        author: filter.author!,
+        minPrice: filter.minPrice!
+      },
+      sortRequest: {
+        title: sort.title!,
+        author: sort.author!,
+        price: sort.price!,
+        publishingDate: sort.publishingDate!,
+      }
     };
   }
 }

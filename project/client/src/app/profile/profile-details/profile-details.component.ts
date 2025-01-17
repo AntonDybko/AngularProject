@@ -81,27 +81,14 @@ export class ProfileDetailsComponent implements OnInit {
   }
 
   private createEditUserRequest(): EditProfileRequestDto {
-    const defaultRequest: EditProfileRequestDto = {
-      name: null,
-      surname: null,
-      phone: null,
-      birthDate: null,
+    const editProfileRequest: EditProfileRequestDto = {
+      name: this.hasChanges.name ? this.editProfileForm.value.name! : null,
+      surname: this.hasChanges.surname ? this.editProfileForm.value.surname! : null,
+      phone: this.hasChanges.phone ? this.editProfileForm.value.phone! : null,
+      birthDate: this.hasChanges.birthDate ? this.editProfileForm.value.birthDate! : null,
     };
   
-    if (this.hasChanges.name) {
-      defaultRequest.name = this.editProfileForm.value.name!;
-    }
-    if (this.hasChanges.surname) {
-      defaultRequest.surname = this.editProfileForm.value.surname!;
-    }
-    if (this.hasChanges.phone) {
-      defaultRequest.phone = this.editProfileForm.value.phone!;
-    }
-    if (this.hasChanges.birthDate) {
-      defaultRequest.birthDate = this.editProfileForm.value.birthDate!;
-    }
-  
-    return defaultRequest;
+    return editProfileRequest;
   }
   
 

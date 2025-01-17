@@ -1,8 +1,8 @@
 export interface SignUpRequestDto {
-  email: string;
-  name: string;
-  surname: string;
-  birthDate: string;
-  phone: string;
-  password: string;
+  readonly email: string;
+  readonly name: string;
+  readonly surname: string;
+  readonly birthDate: string;
+  readonly phone: string;
+  readonly password: string;
 }

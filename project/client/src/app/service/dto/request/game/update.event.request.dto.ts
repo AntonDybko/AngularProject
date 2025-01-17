@@ -1,5 +1,6 @@
-import { EventRequest } from "./base/create.event.request.dto";
+import { EventRequestDto } from "./base/event.request.dto";
 
-export interface UpdateEventRequest extends EventRequest{
+
+export interface UpdateEventRequestDto extends EventRequestDto{
     readonly id: string | null;
 }

@@ -6,11 +6,9 @@ export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  // Check if the user is logged in
   if (authService.isSignedIn()) {
-    return true; // Allow access to the route
+    return true;
   }
 
-  // If not logged in, redirect to the login page
   return router.createUrlTree(['/signin']);
 };

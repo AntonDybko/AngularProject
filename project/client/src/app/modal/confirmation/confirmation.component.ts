@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'app-delete-confirmation',
+  selector: 'app-confirmation',
   standalone: true,
   imports: [],
-  templateUrl: './delete-confirmation.component.html',
-  styleUrl: './delete-confirmation.component.scss'
+  templateUrl: './confirmation.component.html',
+  styleUrl: './confirmation.component.scss'
 })
-export class DeleteConfirmationComponent implements AfterViewInit{
+export class ConfirmationComponent implements AfterViewInit {
   @Input() public confirmationMessage: string = 'Are you sure you want to proceed?';
   @Output() protected confirmed = new EventEmitter<void>();
   @Output() protected modalClosed = new EventEmitter<void>();

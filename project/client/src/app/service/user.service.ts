@@ -2,18 +2,18 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { catchError, map, Observable, of } from "rxjs";
 import { StandardizedResponse } from "./dto/response/standard.response";
-import { StandardErrorResponse } from "./dto/response/error.response.dto";
 import { ToastrService } from "ngx-toastr";
 import { UserInfoResponse } from "./dto/response/userinfo.response.dto";
 import { EditProfileRequestDto } from "./dto/request/edit.profile.request.dto";
 import { ChangePasswordRequestDto } from "./dto/request/change.password.request.dto";
+import { environment } from "../../environmens/environment";
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = 'http://localhost:8080/api/user';
+  private apiUrl = `${environment.apiUrl}/api/user`;
 
   public constructor(
         private httpClient: HttpClient,
@@ -26,10 +26,10 @@ export class UserService {
         map((response) => {
           return response.data;
         }),
-        catchError((error: StandardErrorResponse) => {
-          //if(error.error) {
-          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-          //}
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
           
           return of(null);
         })
@@ -37,8 +37,6 @@ export class UserService {
   }
 
   public update(request: EditProfileRequestDto): Observable<UserInfoResponse | null> {
-    console.log(request);
-
     return this.httpClient.put<StandardizedResponse<UserInfoResponse>>(`${this.apiUrl}/profile/info`, request)
       .pipe(
         map((response) => {
@@ -46,10 +44,10 @@ export class UserService {
           
           return response.data;
         }),
-        catchError((error: StandardErrorResponse) => {
-          //if(error.error) {
-          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-          //}
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
           
           return of(null);
         })
@@ -64,10 +62,10 @@ export class UserService {
           
           return true;
         }),
-        catchError((error: StandardErrorResponse) => {
-          //if(error.error) {
-          this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
-          //}
+        catchError((error) => {
+          if(error.error) {
+            this.toastr.error(error.error.errorMessage, "Status " + error.error.status);
+          }
           
           return of(false);
         })

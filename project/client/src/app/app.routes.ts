@@ -34,5 +34,9 @@ export const routes: Routes = [
       import('./games/games.routes').then((m) => m.GAMES_ROUTES),
     canActivate: [authGuard]
   },
-  { path: '**', component: PageNotFoundComponent }
+  { 
+    path: '**', 
+    component: PageNotFoundComponent,
+    canActivate: [authGuard]
+  }
 ];

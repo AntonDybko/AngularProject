@@ -50,16 +50,13 @@
         <p class="small-link">
             <button type="button" class="link-button" (click)="openDeleteModal()">Remove</button>
           </p>
-        <!-- <p class="small-link">
-            <button type="button" class="link-button" (click)="removeGame()">Remove</button>
-        </p> -->
       </div>
     </div>
 </div>
 @if(isModalVisible){
-  <app-delete-confirmation
+  <app-confirmation
       [confirmationMessage]="modalMessage"
       (modalClosed)="closeModal()"
       (confirmed)="removeGame()">
-  </app-delete-confirmation>
+  </app-confirmation>
 }

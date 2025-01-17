@@ -1,13 +1,11 @@
 @if(isSignedIn()) {
     <nav class="navbar">
-        <!-- Left side: Go Back Button -->
         <ul class="left-links">
             <li>
                 <button (click)="goBack()" class="btn link-btn">Go Back</button>
             </li>
         </ul>
         
-        <!-- Right side: Other Links -->
         <ul class="right-links">
             <li>
                 <a class="btn" routerLink="/games" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">

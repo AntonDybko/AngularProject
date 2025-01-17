@@ -3,12 +3,12 @@ import { Game } from '../../module/game.module';
 import { GameService } from '../../service/game.service';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { DeleteConfirmationComponent } from '../../modal/delete-confirmation/delete-confirmation.component';
+import { ConfirmationComponent } from '../../modal/confirmation/confirmation.component';
 
 @Component({
   selector: 'app-game-details',
   standalone: true,
-  imports: [ RouterModule, DeleteConfirmationComponent ],
+  imports: [ RouterModule, ConfirmationComponent ],
   templateUrl: './game-details.component.html',
   styleUrl: './game-details.component.scss'
 })
@@ -67,5 +67,4 @@ export class GameDetailsComponent implements OnInit {
   protected closeModal(): void {
     this.isModalVisible = false;
   }
-  
 }

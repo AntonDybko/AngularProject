@@ -1,4 +1,4 @@
 export interface ChangePasswordRequestDto {
-    currentPassword: string;
-    newPassword: string;
+    readonly currentPassword: string;
+    readonly newPassword: string;
 }

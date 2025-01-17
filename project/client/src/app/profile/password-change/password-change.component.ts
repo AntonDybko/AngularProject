@@ -17,10 +17,10 @@ import { ValidatorsMessageComponent } from '../../validation/validators-message/
 })
 export class PasswordChangeComponent implements OnInit {
   protected changePasswordForm!: FormGroup<{
-      currentPassword: FormControl<string | null>;
-      newPassword: FormControl<string | null>;
-      repeatNewPassword: FormControl<string | null>;
-    }>;
+    currentPassword: FormControl<string | null>;
+    newPassword: FormControl<string | null>;
+    repeatNewPassword: FormControl<string | null>;
+  }>;
 
   public constructor(
     private fb: FormBuilder, 
@@ -62,10 +62,6 @@ export class PasswordChangeComponent implements OnInit {
             this.router.navigate(["/profile"]);
           }
         },
-        error: (error) => {
-          // Optional: handle the error scenario if you want to display a message
-          console.error('Password change failed:', error);
-        }
       });
     }
   }

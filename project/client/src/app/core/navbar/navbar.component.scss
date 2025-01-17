@@ -5,30 +5,28 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap; /* Allow wrapping for smaller screens */
 }
 
 .left-links {
     display: flex;
-    gap: 10px; /* Space between buttons on the left */
+    gap: 10px;
 }
 
 .right-links {
     display: flex;
-    gap: 10px; /* Space between links on the right */
-    margin-left: auto; /* Push the right links to the far right */
+    gap: 10px;
+    margin-left: auto;
 }
 
-/* Remove bullet points or list markers from ul */
 ul {
-    list-style-type: none;  /* Remove default list item markers */
-    margin: 0; /* Remove any default margin */
-    padding: 0; /* Remove any default padding */
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
 }
 
 li {
     cursor: pointer;
-    display: inline-flex; /* Ensure the list items are in line */
+    display: inline-flex;
 }
 
 .logout-btn:hover {
@@ -64,33 +62,18 @@ li {
     border: none;
 }
 
-/* Highlight active link with underline */
 a.active {
     font-weight: bold;
     color: blue;
-    border-bottom: 2px solid blue; /* Underline active link */
+    border-bottom: 2px solid blue;
 }
 
-/* Adjust layout for small screens */
 @media (max-width: 768px) {
-    .navbar {
-        flex-direction: column; /* Stack navbar items vertically on small screens */
-        align-items: center; /* Center items in column */
-    }
 
     .left-links,
     .right-links {
-        width: 100%; /* Ensure both left and right links are full width */
-        justify-content: center; /* Center the buttons and links */
-        margin: 5px 0; /* Add some margin for spacing */
-    }
-
-    .btn {
-        width: 100%; /* Buttons take up full width */
-        text-align: center; /* Center text in buttons */
-    }
-
-    .logout-btn {
-        width: 100%; /* Same behavior for logout button */
+        width: 100%;
+        justify-content: center;
+        margin: 5px 0;
     }
 }
