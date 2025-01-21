@@ -31,12 +31,12 @@ export class BookDetailsComponent implements OnInit {
       if(this.book?.id === ""){
         this.router.navigate(['/not-found'])
       }
-      console.log(this.id, typeof this.id)
     }
   }
 
   deleteBook(id: string): void {
-    this.bookService.deleteBook(id);
-    this.router.navigate(['/book/list'])
+    this.bookService.deleteBook(id).subscribe(() =>
+      this.router.navigate(['/list'])
+    );
   }
 }

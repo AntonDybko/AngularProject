@@ -10,8 +10,8 @@
             Author: {{ book.author }}
         </div>
         <div class="nav">
-            <a routerLink="../../{{ book.id }}/form">Edit</a>
-            <button (click)="deleteBook(book.id)" class="link-button">Delete</button>
+            <a routerLink="/form/{{ book.id }}">Edytuj</a>
+            <button (click)="deleteBook(book.id)" class="link-button">Usun</button>
         </div>
     </div>
 }

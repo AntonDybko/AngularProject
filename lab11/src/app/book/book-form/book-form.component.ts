@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Book } from '../../module/book.module';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BookService } from '../../service/book.service';
@@ -18,8 +18,7 @@ export class BookFormComponent implements OnInit {
     title: FormControl<string | null>;
     author: FormControl<string | null>;
   }>
-  book!: Book;
-  //chyba subject trzeba zrobic
+  book?: Book;
   constructor(
     private route: ActivatedRoute, 
     private router: Router,
@@ -33,39 +32,47 @@ export class BookFormComponent implements OnInit {
     });
     if (this.id) {
       this.bookService.getBook(this.id).subscribe(res => {
-        console.log("edit book:", res)
         this.book = res!;
+        if(this.book.id === ""){
+          this.router.navigate(['/not-found'])
+        } else {
+          this.populateForm(this.book)
+        }
       })
-      if(this.book.id === ""){
-        this.router.navigate(['/not-found'])
-      }
     } else {
       this.book = this.bookService.getEmptyBook();
     }
+
+    this.bookForm = this.formBuilder.group({
+      title: [this.book?.title ?? "", [Validators.required, Validators.minLength(3)]],
+      author: [this.book?.author ?? "", [Validators.required, Validators.minLength(3)]]
+    })
     this.bookService.getBooks().subscribe(res => {
       this.books = res!;
     })
-    this.bookForm = this.formBuilder.group({
-      title: [this.book.title, [Validators.required, Validators.minLength(3)]],
-      author: [this.book.author, [Validators.required, Validators.minLength(3)]]
-    })
+  }
+
+  private populateForm(book: Book): void {
+    this.bookForm.patchValue({
+      title: book.title,
+      author: book.author
+    });
   }
 
   onSubmit(){
     if(this.bookForm.valid){
       const value = this.bookForm.value;
       if (this.id) {
-        this.bookService.updateBook(this.book.id, {
+        this.bookService.updateBook(this.book!.id, {
           title: value.title ?? '',
           author: value.author ?? ''
-        })
+        }).subscribe(()=> this.router.navigate(['/list']))
       } else {
         this.bookService.addBook({
           title: value.title ?? '',
           author: value.author ?? ''
-        })
+        }).subscribe(() => this.router.navigate(['/list']))
       }
-      this.router.navigate(['/list'])
     }
   }
 }
