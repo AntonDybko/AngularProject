@@ -12,6 +12,7 @@ import { UpdateGameRequestDto } from '../../service/dto/request/game/update.game
 import { UpdateEventRequestDto } from '../../service/dto/request/game/update.event.request.dto';
 import { catchError, map, of } from 'rxjs';
 import { ConfirmationComponent } from '../../modal/confirmation/confirmation.component';
+import { eventDateValidator } from '../../validation/event.date.validator';
 
 @Component({
   selector: 'app-game-form',
@@ -55,6 +56,12 @@ export class GameFormComponent implements OnInit {
   public ngOnInit(): void {
     this.clearGame();
     this.createFormGroup();
+
+    this.gameForm.get('publishingDate')?.valueChanges.subscribe(() => {
+      this.gameForm.get('publishingDate')?.updateValueAndValidity({ emitEvent: false });
+    });
+    this.subscribeToEvents();
+
     this.route.paramMap.subscribe((res) => {
       this.id = res.get('id') ?? undefined;
       this.getGame();
@@ -90,7 +97,11 @@ export class GameFormComponent implements OnInit {
       price: [this.game.price, [Validators.required, priceValidator()]],
       publishingDate: ['1999-01-01', [Validators.required]],
       events: this.formBuilder.array<FormGroup>([])
-    });
+    },
+    { validators: [
+      eventDateValidator()
+    ]}
+    );
   }
 
   private populateForm(game: Game): void {
@@ -172,10 +183,20 @@ export class GameFormComponent implements OnInit {
     const eventsGroup = this.formBuilder.group({
       id: [event?.id ?? null],
       name: [event?.name, [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-      dateFrom: [event?.dateFrom ?? "1999-01-01", [Validators.required]],
-      dateTo: [event?.dateTo ?? "1999-01-01", [Validators.required]],
+      dateFrom: [event?.dateFrom ?? "1999-01-02", [Validators.required]],
+      dateTo: [event?.dateTo ?? "1999-01-03", [Validators.required]],
     });
     this.events.push(eventsGroup);
+  }
+
+  private subscribeToEvents(): void {
+    this.events.get('dateFrom')?.valueChanges.subscribe(() => {
+      this.events.get('dateFrom')?.updateValueAndValidity();
+    });
+
+    this.events.get('dateTo')?.valueChanges.subscribe(() => {
+      this.events.get('dateTo')?.updateValueAndValidity();
+    });
   }
 
   private createCreateGameRequest(events: EventRequestDto[]): CreateGameRequestDto {

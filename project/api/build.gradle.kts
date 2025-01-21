@@ -36,10 +36,8 @@ dependencies {
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0")
 	implementation("org.projectlombok:lombok")
 	implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
-	implementation("org.apache.pdfbox:pdfbox:2.0.32")
 	annotationProcessor("org.projectlombok:lombok")
 	implementation("org.passay:passay:1.6.4")
-	implementation("com.itextpdf:itext7-core:8.0.3")
 	implementation("commons-validator:commons-validator:1.7")
 
 	// DB

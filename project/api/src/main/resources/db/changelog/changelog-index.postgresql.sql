@@ -4,4 +4,4 @@ CREATE INDEX refresh_tokens_users__fk ON refresh_tokens (user_id);
 
 -- changeset Anton.Dybko:2
 CREATE INDEX persons_full_name__fk ON persons USING gin ((name || ' ' || surname) gin_trgm_ops);
--- rollback DROP INDEX doctors_full_name__fk;
+-- rollback DROP INDEX persons_full_name__fk;

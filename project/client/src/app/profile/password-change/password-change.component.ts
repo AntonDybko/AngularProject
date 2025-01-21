@@ -41,13 +41,6 @@ export class PasswordChangeComponent implements OnInit {
       ]}
     );
 
-    this.changePasswordForm.get('newPassword')?.valueChanges.subscribe(() => {
-      this.changePasswordForm.get('repeatNewPassword')?.updateValueAndValidity();
-    });
-
-    this.changePasswordForm.get('currentPassword')?.valueChanges.subscribe(() => {
-      this.changePasswordForm.get('newPassword')?.updateValueAndValidity();
-    });
   }
 
   protected onSubmit(): void {

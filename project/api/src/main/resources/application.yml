@@ -1,32 +1,16 @@
 spring:
 
+  application:
+    name: games-store
+
   liquibase:
     change-log: db/changelog/changelog-root.yaml
-    contexts: dev
     dropFirst: true
-
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: healflow.automation@gmail.com
-    password: ${MAIL_PASSWORD:pass}
-    max-retries: 3
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            required: true
-            enable: true
-
-  cloud:
-    config:
-      enabled: false
 
   # DB Properties
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/medfast}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/games-store}
     username: ${DB_USERNAME:user}
     password: ${DB_PASSWORD:secret}
 
@@ -42,9 +26,6 @@ spring:
         jdbc:
           time_zone: UTC
 
-support:
-  phone-number: ${PHONE_NUMBER:+1 (123) 348-2626}
-
 # JWT
 token:
   timeout:
@@ -54,35 +35,11 @@ token:
   signing:
     key: 0e3d01d7c4f45a1e8df9c5d0937a0e295dfd42d15268b8ac7bf1ff66513c3ea6
 
-workday:
-  start-time: "08:00"
-  end-time: "17:00"
-
-# Verification code
-verification:
-  code:
-    timeout: 86400
-
 server:
   error:
     include-stacktrace: never
 
-temporary-password-validity-days: 1
-element-count-limit: ${ELEMENT_COUNT_LIMIT:3}
-
-profile:
-  default-profile-picture-path: "classpath:/static/images/profile/default-profile-picture.png"
-
-# Base URL
-base-url: http://localhost:4200
-
-# File storage path
-file:
-  storage:
-    location:
-      base-directory: ./uploads
-
 messages:
-  signup: Email verification link has been sent to your email
+  signup: You are successfully registered
 
 

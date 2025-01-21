@@ -25,5 +25,11 @@
         @if (control.errors?.['invalidPrice']){
             {{ control.errors?.['invalidPrice'] }}
         }
+        @if (control.errors?.['dateFromBeforePublishingDate']){
+            {{ control.errors?.['dateFromBeforePublishingDate'] }}
+        }
+        @if (control.errors?.['dateToBeforeDateFrom']){
+            {{ control.errors?.['dateToBeforeDateFrom'] }}
+        }
     </div>
 }
