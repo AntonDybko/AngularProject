@@ -1,4 +1,4 @@
-import { AbstractControl, FormArray, FormControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { AbstractControl, FormArray, FormControl, FormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 export function eventDateValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -13,24 +13,27 @@ export function eventDateValidator(): ValidatorFn {
 
     const errors: ValidationErrors = {};
 
-    eventsArray.controls.forEach((eventGroup: any, index: number) => {
-      const dateFromControl = eventGroup.get('dateFrom') as FormControl;
-      const dateToControl = eventGroup.get('dateTo') as FormControl;
+    eventsArray.controls.forEach((eventControl: AbstractControl, index: number) => {
 
-      const dateFrom = new Date(dateFromControl.value);
-      const dateTo = new Date(dateToControl.value);
+      if (eventControl instanceof FormGroup) {
+        const dateFromControl = eventControl.get('dateFrom') as FormControl;
+        const dateToControl = eventControl.get('dateTo') as FormControl;
 
-      dateFromControl.setErrors(null);
-      dateToControl.setErrors(null);
+        const dateFrom = new Date(dateFromControl.value);
+        const dateTo = new Date(dateToControl.value);
 
-      if (dateFrom <= publishingDate) {
-        dateFromControl.setErrors({ dateFromBeforePublishingDate: 'DateFrom must be after publishing date' });
-        errors[`dateFrom-${index}`] = 'DateFrom must be after publishing date';
-      }
+        dateFromControl.setErrors(null);
+        dateToControl.setErrors(null);
 
-      if (dateTo <= dateFrom) {
-        dateToControl.setErrors({ dateToBeforeDateFrom: 'DateTo must be after DateFrom' });
-        errors[`dateTo-${index}`] = 'DateTo must be after DateFrom';
+        if (dateFrom <= publishingDate) {
+          dateFromControl.setErrors({ dateFromBeforePublishingDate: 'Starting date must be after publishing date' });
+          errors[`dateFrom-${index}`] = 'Starting date must be after publishing date';
+        }
+
+        if (dateTo <= dateFrom) {
+          dateToControl.setErrors({ dateToBeforeDateFrom: 'Ending date must be after DateFrom' });
+          errors[`dateTo-${index}`] = 'Ending date must be after DateFrom';
+        }
       }
     });
 

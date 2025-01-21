@@ -25,6 +25,10 @@
         @if (control.errors?.['invalidPrice']){
             {{ control.errors?.['invalidPrice'] }}
         }
+    </div>
+}
+@if (control) {
+    <div class="text-danger">
         @if (control.errors?.['dateFromBeforePublishingDate']){
             {{ control.errors?.['dateFromBeforePublishingDate'] }}
         }

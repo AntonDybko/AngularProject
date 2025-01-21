@@ -2,6 +2,7 @@ import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/c
 import { Injectable } from "@angular/core";
 import { catchError, map, Observable, switchMap, throwError } from "rxjs";
 import { AuthService } from "./auth.service";
+import { JwtAuthenticationResponse } from "./dto/response/jwt.response.dto";
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -37,12 +38,14 @@ export class AuthInterceptor implements HttpInterceptor {
     
   }
 
-  private handleError(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-
+  private handleError(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return this.authService.refreshAccessToken().pipe(
-      switchMap((response: any) => {
+      switchMap((response: JwtAuthenticationResponse | null) => {
+        if(response == null) {
+          this.authService.clearStorage();
+        }
 
-        return next.handle(this.addTokenHeader(request, response.accessToken));
+        return next.handle(this.addTokenHeader(request, response!.accessToken));
       })
     );
   }

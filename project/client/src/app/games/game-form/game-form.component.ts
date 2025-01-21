@@ -57,11 +57,6 @@ export class GameFormComponent implements OnInit {
     this.clearGame();
     this.createFormGroup();
 
-    this.gameForm.get('publishingDate')?.valueChanges.subscribe(() => {
-      this.gameForm.get('publishingDate')?.updateValueAndValidity({ emitEvent: false });
-    });
-    this.subscribeToEvents();
-
     this.route.paramMap.subscribe((res) => {
       this.id = res.get('id') ?? undefined;
       this.getGame();
@@ -187,16 +182,6 @@ export class GameFormComponent implements OnInit {
       dateTo: [event?.dateTo ?? "1999-01-03", [Validators.required]],
     });
     this.events.push(eventsGroup);
-  }
-
-  private subscribeToEvents(): void {
-    this.events.get('dateFrom')?.valueChanges.subscribe(() => {
-      this.events.get('dateFrom')?.updateValueAndValidity();
-    });
-
-    this.events.get('dateTo')?.valueChanges.subscribe(() => {
-      this.events.get('dateTo')?.updateValueAndValidity();
-    });
   }
 
   private createCreateGameRequest(events: EventRequestDto[]): CreateGameRequestDto {
