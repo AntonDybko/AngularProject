@@ -1,0 +1,14 @@
+{
+  "tokens": [
+    {
+      "token": "anton"
+    }
+  ],
+  "users": [
+    {
+      "name": "anton",
+      "surname": "dybko",
+      "age": 20
+    }
+  ]
+}
