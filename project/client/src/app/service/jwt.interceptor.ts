@@ -16,7 +16,6 @@ export class AuthInterceptor implements HttpInterceptor {
 
     const token = this.authService.getAccessToken();
     if (token) {
-      this.authService.refreshAccessToken();
       const authReq = this.addTokenHeader(request, token);
       
       return next.handle(authReq).pipe(
