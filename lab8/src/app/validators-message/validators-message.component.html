@@ -1,9 +1,0 @@
-@if (control && control.touched) {
-    @if(control.errors?.['required']){
-        <div>Pole jest wymagane.</div>
-    } @else if (control.errors?.['email']) {
-        <div>Poprawny format: {{'email@email'}}</div>
-    } @else if (control.errors?.['pattern']) {
-        <div>Poprawny format: xx-xxx.</div>
-    }
-}
